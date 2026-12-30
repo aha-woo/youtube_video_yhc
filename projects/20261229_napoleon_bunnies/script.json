@@ -1,0 +1,93 @@
+{
+  "video_id": "20261229_napoleon_bunnies",
+  "title": "The Day 3,000 Rabbits Attacked Napoleon (1807)",
+  "language": "en-US",
+  "voice": "en-US-AndrewNeural",
+  "theme": "warm_paper",
+  "beats": [
+    {
+      "id": "beat_01",
+      "kind": "narration",
+      "narration": "Napoleon Bonaparte conquered almost all of Europe. Yet in 1807, his most humiliating defeat came from three thousand fluffy bunnies.",
+      "pause_after_ms": 220,
+      "mood": "epic",
+      "visual_hint": "Full-bleed 1807 Tilsit imperial painting background with Napoleon stick figure and angry bunny."
+    },
+    {
+      "id": "beat_02",
+      "kind": "chapter_card",
+      "duration_ms": 1800,
+      "chapter_number": "CHAPTER 01",
+      "chapter_title": "THE GRAND HUNT",
+      "chapter_subtitle": "July 1807 · After the Treaties of Tilsit",
+      "mood": "baroque",
+      "visual_hint": "Editorial chapter card over French chateau gardens painting."
+    },
+    {
+      "id": "beat_03",
+      "kind": "narration",
+      "narration": "Fresh off signing the Treaties of Tilsit, Napoleon wanted to celebrate with a grand rabbit hunt on a lush French estate.",
+      "pause_after_ms": 260,
+      "mood": "baroque",
+      "visual_hint": "Versailles/chateau gardens painting with Napoleon narrator and floating bicorne hat."
+    },
+    {
+      "id": "beat_04",
+      "kind": "narration",
+      "narration": "His chief of staff, Alexandre Berthier, went all out. He collected thousands of rabbits, set up cages, and invited the entire military brass.",
+      "pause_after_ms": 260,
+      "mood": "curious",
+      "visual_hint": "Whiteboard checklist showing Berthier's over-the-top preparations with wooden cage and bunny."
+    },
+    {
+      "id": "beat_05",
+      "kind": "narration",
+      "narration": "There was just one tiny mistake. Instead of wild hares, Berthier bought tame, farm-raised bunnies that were starving for dinner.",
+      "pause_after_ms": 220,
+      "mood": "sarcastic",
+      "visual_hint": "Split comparison: wild hares expected vs hungry tame pet bunnies actually bought."
+    },
+    {
+      "id": "beat_06",
+      "kind": "chapter_card",
+      "duration_ms": 1800,
+      "chapter_number": "CHAPTER 02",
+      "chapter_title": "THE FLUFFY AMBUSH",
+      "chapter_subtitle": "When Dinner Fights Back",
+      "mood": "intense",
+      "visual_hint": "Editorial chapter card over hares painting."
+    },
+    {
+      "id": "beat_07",
+      "kind": "narration",
+      "narration": "The moment the cages opened, the rabbits did not run away. They formed a relentless furry tidal wave and charged straight at the Emperor.",
+      "pause_after_ms": 280,
+      "mood": "intense",
+      "visual_hint": "Dynamic 4.5s B-roll clip background of charging rabbits with shocked foreground narrator."
+    },
+    {
+      "id": "beat_08",
+      "kind": "narration",
+      "narration": "At first, Napoleon laughed. Then the bunnies swarmed his boots, climbed his coat, and ignored every riding crop swung at them.",
+      "pause_after_ms": 280,
+      "mood": "sarcastic",
+      "visual_hint": "Hares painting background with laughing stick figure and angry bunny popping in."
+    },
+    {
+      "id": "beat_09",
+      "kind": "narration",
+      "narration": "Outnumbered and overwhelmed, the master of Europe fled to his carriage, while determined rabbits leaped straight through the windows.",
+      "pause_after_ms": 300,
+      "mood": "intense",
+      "visual_hint": "Historical retreat painting background with panicking stick figure and full retreat stamp."
+    },
+    {
+      "id": "beat_10",
+      "kind": "narration",
+      "narration": "His generals eventually shooed them off. Europe's greatest tactician was defeated by a petting zoo.",
+      "pause_after_ms": 480,
+      "mood": "relief",
+      "visual_hint": "Meme cutaway scoreboard victory screen: bunnies win trophy over Napoleon."
+    }
+  ]
+}

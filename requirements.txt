@@ -1,0 +1,6 @@
+edge-tts>=7.4.0
+numpy>=2.0
+scipy>=1.14
+pillow>=11.0
+pydantic>=2.10
+imageio-ffmpeg>=0.5.1

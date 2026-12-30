@@ -1,0 +1,430 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "bg_1807_tilsit_camp",
+      "category": "background",
+      "desc": "Nicolas Gosse (1807) - Napoleon receives the Queen of Prussia at Tilsit (Public Domain, Wikimedia Commons).",
+      "tags": [
+        "napoleon",
+        "1807",
+        "tilsit",
+        "history",
+        "painting",
+        "camp"
+      ],
+      "file": "assets/backgrounds/bg_1807_tilsit_camp.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia-pd: File:Nicolas Gosse - Napoleon receives the Queen of Prussia at Tilsit, July 6, 1807.jpg (https://upload.wikimedia.org/wikipedia/commons/c/c2/Nicolas_Gosse_-_Napoleon_receives_the_Queen_of_Prussia_at_Tilsit%2C_July_6%2C_1807.jpg)"
+    },
+    {
+      "id": "bg_bunny_stampede",
+      "category": "background",
+      "desc": "Elihu Vedder (1878) - The Young Marsyas Charming the Hares (Public Domain, Wikimedia Commons).",
+      "tags": [
+        "rabbits",
+        "hares",
+        "bunnies",
+        "meadow",
+        "painting"
+      ],
+      "file": "assets/backgrounds/bg_bunny_stampede.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia-pd: File:Elihu Vedder - The Young Marsyas Charming the Hares (1878).jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Elihu_Vedder_-_The_Young_Marsyas_Charming_the_Hares_%281878%29.jpg/1920px-Elihu_Vedder_-_The_Young_Marsyas_Charming_the_Hares_%281878%29.jpg)"
+    },
+    {
+      "id": "bg_carriage_retreat",
+      "category": "background",
+      "desc": "Public domain historical retreat/campaign painting: File:Napoleon in the campaign of France, 1814.jpg",
+      "tags": [
+        "napoleon",
+        "retreat",
+        "carriage",
+        "campaign",
+        "history",
+        "painting"
+      ],
+      "file": "assets/backgrounds/bg_carriage_retreat.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia-pd: File:Napoleon in the campaign of France, 1814.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Napoleon_in_the_campaign_of_France%2C_1814.jpg/1920px-Napoleon_in_the_campaign_of_France%2C_1814.jpg)"
+    },
+    {
+      "id": "bg_french_estate_meadow",
+      "category": "background",
+      "desc": "Pierre Patel (1668) - Chateau de Versailles estate gardens painting (Public Domain, Wikimedia Commons).",
+      "tags": [
+        "france",
+        "chateau",
+        "estate",
+        "meadow",
+        "history",
+        "painting"
+      ],
+      "file": "assets/backgrounds/bg_french_estate_meadow.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia-pd: File:Chateau de Versailles 1668 Pierre PatelFXD.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Chateau_de_Versailles_1668_Pierre_PatelFXD.jpg/1920px-Chateau_de_Versailles_1668_Pierre_PatelFXD.jpg)"
+    },
+    {
+      "id": "stick_confused",
+      "category": "character",
+      "desc": "Confused stick figure scratching head with red question marks.",
+      "tags": [
+        "character",
+        "confused",
+        "curious",
+        "question",
+        "army"
+      ],
+      "file": "assets/svg/characters/stick_confused.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_laugh",
+      "category": "character",
+      "desc": "Stick figure laughing heartily with closed crescent eyes and joyful tears.",
+      "tags": [
+        "character",
+        "laugh",
+        "funny",
+        "sarcastic",
+        "joy"
+      ],
+      "file": "assets/svg/characters/stick_laugh.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_napoleon",
+      "category": "character",
+      "desc": "Determined stick figure dressed as Napoleon with iconic bicorne hat, blue coat lapels, red epaulettes, and hand tucked in coat.",
+      "tags": [
+        "character",
+        "napoleon",
+        "emperor",
+        "france",
+        "history"
+      ],
+      "file": "assets/svg/characters/stick_napoleon.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_panic",
+      "category": "character",
+      "desc": "Panicking stick figure holding head with sweat drops and shake lines.",
+      "tags": [
+        "character",
+        "panic",
+        "farmer",
+        "stress",
+        "desperate"
+      ],
+      "file": "assets/svg/characters/stick_panic.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_point",
+      "category": "character",
+      "desc": "Confident stick figure pointing right toward a whiteboard or chart.",
+      "tags": [
+        "character",
+        "point",
+        "explain",
+        "present"
+      ],
+      "file": "assets/svg/characters/stick_point.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_shocked",
+      "category": "character",
+      "desc": "Shocked stick figure leaping back with wide eyes and exclamation sparks.",
+      "tags": [
+        "character",
+        "shocked",
+        "surprise",
+        "disbelief"
+      ],
+      "file": "assets/svg/characters/stick_shocked.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_shrug",
+      "category": "character",
+      "desc": "Sarcastic stick figure shrugging both palms up with raised eyebrow.",
+      "tags": [
+        "character",
+        "shrug",
+        "sarcastic",
+        "idk",
+        "easy"
+      ],
+      "file": "assets/svg/characters/stick_shrug.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_smug",
+      "category": "character",
+      "desc": "Smug victorious stick figure with arms crossed and cool grin.",
+      "tags": [
+        "character",
+        "smug",
+        "cool",
+        "win",
+        "relief"
+      ],
+      "file": "assets/svg/characters/stick_smug.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_stand",
+      "category": "character",
+      "desc": "Relaxed friendly stick figure standing upright with subtle wave.",
+      "tags": [
+        "character",
+        "stand",
+        "neutral",
+        "narrator"
+      ],
+      "file": "assets/svg/characters/stick_stand.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_think",
+      "category": "character",
+      "desc": "Thoughtful stick figure rubbing chin with floating mini thought bubbles.",
+      "tags": [
+        "character",
+        "think",
+        "curious",
+        "idea"
+      ],
+      "file": "assets/svg/characters/stick_think.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "clip_bunny_charge",
+      "category": "clip",
+      "desc": "clip bunny charge",
+      "tags": [
+        "bunny",
+        "charge"
+      ],
+      "file": "assets/clips/clip_bunny_charge.mp4",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": 4500,
+      "source": "generated_or_added"
+    },
+    {
+      "id": "prop_bicorne",
+      "category": "prop",
+      "desc": "Iconic black Napoleon bicorne hat with French tricolor cockade badge.",
+      "tags": [
+        "bicorne",
+        "hat",
+        "napoleon",
+        "france",
+        "empire"
+      ],
+      "file": "assets/svg/props/prop_bicorne.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_bunny",
+      "category": "prop",
+      "desc": "Adorable fluffy cream bunny with huge cheeks and hilarious angry determined eyebrows.",
+      "tags": [
+        "bunny",
+        "rabbit",
+        "hare",
+        "napoleon",
+        "cute",
+        "angry"
+      ],
+      "file": "assets/svg/props/prop_bunny.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_cage",
+      "category": "prop",
+      "desc": "Hand-drawn slatted wooden rabbit crate with an open hinged door and straw tufts.",
+      "tags": [
+        "cage",
+        "crate",
+        "wood",
+        "rabbit",
+        "hunt"
+      ],
+      "file": "assets/svg/props/prop_cage.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_emu",
+      "category": "prop",
+      "desc": "Humorous hand-drawn giant emu bird sprinting with wild eyes and fluffy feathers.",
+      "tags": [
+        "emu",
+        "bird",
+        "australia",
+        "fast",
+        "animal"
+      ],
+      "file": "assets/svg/props/prop_emu.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_machinegun",
+      "category": "prop",
+      "desc": "Stylized cartoon 1930s Lewis-style tripod machine gun doodle with comic muzzle puffs.",
+      "tags": [
+        "machinegun",
+        "army",
+        "ammo",
+        "war",
+        "weapon"
+      ],
+      "file": "assets/svg/props/prop_machinegun.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_map_au",
+      "category": "prop",
+      "desc": "Hand-drawn simplified map of Australia with red target pin in Western Australia.",
+      "tags": [
+        "map",
+        "australia",
+        "geography",
+        "western"
+      ],
+      "file": "assets/svg/props/prop_map_au.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_wheat",
+      "category": "prop",
+      "desc": "Hand-drawn bundle of golden Australian wheat stalks.",
+      "tags": [
+        "wheat",
+        "farm",
+        "crop",
+        "field"
+      ],
+      "file": "assets/svg/props/prop_wheat.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "symbol_arrow",
+      "category": "symbol",
+      "desc": "Hand-drawn bold red curved arrow pointing right.",
+      "tags": [
+        "arrow",
+        "direction",
+        "pointer"
+      ],
+      "file": "assets/svg/props/symbol_arrow.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "symbol_check",
+      "category": "symbol",
+      "desc": "Hand-drawn bold checkmark inside soft yellow circle.",
+      "tags": [
+        "check",
+        "yes",
+        "correct",
+        "done"
+      ],
+      "file": "assets/svg/props/symbol_check.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "symbol_cross",
+      "category": "symbol",
+      "desc": "Bold red marker X cross indicating wrong or failed.",
+      "tags": [
+        "cross",
+        "wrong",
+        "no",
+        "fail"
+      ],
+      "file": "assets/svg/props/symbol_cross.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "symbol_question",
+      "category": "symbol",
+      "desc": "Large hand-drawn question mark with yellow highlight halo.",
+      "tags": [
+        "question",
+        "mystery",
+        "unknown"
+      ],
+      "file": "assets/svg/props/symbol_question.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "symbol_trophy",
+      "category": "symbol",
+      "desc": "Hand-drawn golden victory trophy with sparkle lines.",
+      "tags": [
+        "trophy",
+        "win",
+        "champion",
+        "undefeated"
+      ],
+      "file": "assets/svg/props/symbol_trophy.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    }
+  ]
+}

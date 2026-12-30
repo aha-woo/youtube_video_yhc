@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" stroke="#1C1C1E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="256" cy="462" rx="86" ry="11" fill="#1C1C1E" fill-opacity="0.11" stroke="none" />
+  <path d="M214 198 C176 112 186 48 214 48 C238 48 248 118 240 190 Z" fill="#FFFDF8" stroke="#1C1C1E" stroke-width="11" />
+  <path d="M214 176 C198 118 204 72 216 74 C226 76 230 120 226 172 Z" fill="#F2B8B0" stroke="none" />
+  <path d="M276 196 C272 114 294 46 322 54 C346 62 332 132 300 202 Z" fill="#FFFDF8" stroke="#1C1C1E" stroke-width="11" />
+  <path d="M286 176 C288 120 302 74 314 78 C326 82 316 126 296 174 Z" fill="#F2B8B0" stroke="none" />
+  <circle cx="144" cy="366" r="34" fill="#FFFDF8" stroke="#1C1C1E" stroke-width="10" />
+  <ellipse cx="252" cy="356" rx="108" ry="88" fill="#FBF5E8" stroke="#1C1C1E" stroke-width="12" />
+  <ellipse cx="218" cy="436" rx="28" ry="18" fill="#FFFDF8" stroke="#1C1C1E" stroke-width="9" />
+  <ellipse cx="294" cy="436" rx="28" ry="18" fill="#FFFDF8" stroke="#1C1C1E" stroke-width="9" />
+  <ellipse cx="262" cy="242" rx="88" ry="74" fill="#FBF5E8" stroke="#1C1C1E" stroke-width="12" />
+  <ellipse cx="198" cy="264" rx="16" ry="10" fill="#F2B8B0" opacity="0.7" stroke="none" />
+  <ellipse cx="326" cy="264" rx="16" ry="10" fill="#F2B8B0" opacity="0.7" stroke="none" />
+  <circle cx="230" cy="238" r="9" fill="#1C1C1E" stroke="none" />
+  <circle cx="227" cy="234" r="3" fill="#FFFDF8" stroke="none" />
+  <circle cx="294" cy="238" r="9" fill="#1C1C1E" stroke="none" />
+  <circle cx="291" cy="234" r="3" fill="#FFFDF8" stroke="none" />
+  <path d="M204 206 L250 226" stroke="#D94E3B" stroke-width="9" />
+  <path d="M320 206 L274 226" stroke="#D94E3B" stroke-width="9" />
+  <path d="M250 256 L274 256 L262 268 Z" fill="#D94E3B" stroke="#1C1C1E" stroke-width="4" />
+  <path d="M242 282 Q262 268 282 282" stroke-width="7" />
+  <path d="M180 254 L148 248 M182 268 L146 274" stroke-width="5.5" />
+  <path d="M342 254 L374 248 M340 268 L376 274" stroke-width="5.5" />
+</svg>

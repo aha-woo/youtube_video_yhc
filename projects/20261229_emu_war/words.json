@@ -1,0 +1,610 @@
+{
+  "video_id": "20261229_emu_war",
+  "voice": "en-US-AndrewNeural",
+  "sample_rate": 48000,
+  "total_duration_ms": 32107,
+  "beats": [
+    {
+      "beat_id": "beat_01",
+      "text": "In 1932, the Australian army went to war against twenty thousand giant birds.",
+      "mood": "curious",
+      "start_ms": 0,
+      "end_ms": 4727,
+      "speech_end_ms": 4447,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_02",
+      "text": "Farmers were desperate. Massive emus were trampling wheat fields across Western Australia.",
+      "mood": "curious",
+      "start_ms": 4727,
+      "end_ms": 9719,
+      "speech_end_ms": 9479,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_03",
+      "text": "So the government sent real soldiers, armed with two machine guns and ten thousand rounds of ammo.",
+      "mood": "intense",
+      "start_ms": 9719,
+      "end_ms": 14524,
+      "speech_end_ms": 14264,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_04",
+      "text": "Easy win, right? Wrong. The emus split into tiny squads and outran the bullets at thirty miles per hour.",
+      "mood": "sarcastic",
+      "start_ms": 14524,
+      "end_ms": 21213,
+      "speech_end_ms": 20873,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_05",
+      "text": "After a month of chaos, the army fired nearly ten thousand rounds and barely dented the flock.",
+      "mood": "intense",
+      "start_ms": 21213,
+      "end_ms": 26413,
+      "speech_end_ms": 26113,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_06",
+      "text": "The soldiers retreated. Parliament mocked them. And to this day, the emus remain undefeated.",
+      "mood": "relief",
+      "start_ms": 26413,
+      "end_ms": 31858,
+      "speech_end_ms": 31408,
+      "word_boundary_source": "edge_tts_word_boundary"
+    }
+  ],
+  "words": [
+    {
+      "text": "In 1932",
+      "start_ms": 0,
+      "end_ms": 1089,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "the",
+      "start_ms": 1160,
+      "end_ms": 1243,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "Australian",
+      "start_ms": 1254,
+      "end_ms": 1796,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "army",
+      "start_ms": 1808,
+      "end_ms": 2126,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "went",
+      "start_ms": 2139,
+      "end_ms": 2304,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "to",
+      "start_ms": 2315,
+      "end_ms": 2386,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "war",
+      "start_ms": 2398,
+      "end_ms": 2646,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "against",
+      "start_ms": 2657,
+      "end_ms": 2952,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "twenty",
+      "start_ms": 2964,
+      "end_ms": 3235,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "thousand",
+      "start_ms": 3247,
+      "end_ms": 3624,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "giant",
+      "start_ms": 3636,
+      "end_ms": 3954,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "birds.",
+      "start_ms": 3966,
+      "end_ms": 4391,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "Farmers",
+      "start_ms": 4727,
+      "end_ms": 5051,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "were",
+      "start_ms": 5063,
+      "end_ms": 5169,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "desperate.",
+      "start_ms": 5181,
+      "end_ms": 5665,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "Massive",
+      "start_ms": 6004,
+      "end_ms": 6452,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "emus",
+      "start_ms": 6464,
+      "end_ms": 6830,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "were",
+      "start_ms": 6841,
+      "end_ms": 6947,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "trampling",
+      "start_ms": 6959,
+      "end_ms": 7454,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "wheat",
+      "start_ms": 7466,
+      "end_ms": 7666,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "fields",
+      "start_ms": 7678,
+      "end_ms": 8032,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "across",
+      "start_ms": 8044,
+      "end_ms": 8374,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "Western",
+      "start_ms": 8386,
+      "end_ms": 8740,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "Australia.",
+      "start_ms": 8751,
+      "end_ms": 9388,
+      "beat_id": "beat_02"
+    },
+    {
+      "text": "So",
+      "start_ms": 9719,
+      "end_ms": 9835,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "the",
+      "start_ms": 9847,
+      "end_ms": 9930,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "government",
+      "start_ms": 9941,
+      "end_ms": 10295,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "sent",
+      "start_ms": 10307,
+      "end_ms": 10519,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "real",
+      "start_ms": 10531,
+      "end_ms": 10731,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "soldiers,",
+      "start_ms": 10743,
+      "end_ms": 11309,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "armed",
+      "start_ms": 11403,
+      "end_ms": 11639,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "with",
+      "start_ms": 11651,
+      "end_ms": 11769,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "two",
+      "start_ms": 11781,
+      "end_ms": 12005,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "machine",
+      "start_ms": 12017,
+      "end_ms": 12359,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "guns",
+      "start_ms": 12370,
+      "end_ms": 12736,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "and",
+      "start_ms": 12748,
+      "end_ms": 12842,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "ten",
+      "start_ms": 12854,
+      "end_ms": 13066,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "thousand",
+      "start_ms": 13078,
+      "end_ms": 13432,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "rounds",
+      "start_ms": 13444,
+      "end_ms": 13715,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "of",
+      "start_ms": 13727,
+      "end_ms": 13810,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "ammo.",
+      "start_ms": 13821,
+      "end_ms": 14187,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "Easy",
+      "start_ms": 14524,
+      "end_ms": 14788,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "win,",
+      "start_ms": 14799,
+      "end_ms": 15117,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "right?",
+      "start_ms": 15483,
+      "end_ms": 15742,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "Wrong.",
+      "start_ms": 16082,
+      "end_ms": 16518,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "The",
+      "start_ms": 16860,
+      "end_ms": 17025,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "emus",
+      "start_ms": 17037,
+      "end_ms": 17344,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "split",
+      "start_ms": 17356,
+      "end_ms": 17615,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "into",
+      "start_ms": 17627,
+      "end_ms": 17769,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "tiny",
+      "start_ms": 17780,
+      "end_ms": 18110,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "squads",
+      "start_ms": 18122,
+      "end_ms": 18594,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "and",
+      "start_ms": 18606,
+      "end_ms": 18689,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "outran",
+      "start_ms": 18700,
+      "end_ms": 19077,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "the",
+      "start_ms": 19089,
+      "end_ms": 19160,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "bullets",
+      "start_ms": 19172,
+      "end_ms": 19549,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "at",
+      "start_ms": 19561,
+      "end_ms": 19655,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "thirty",
+      "start_ms": 19667,
+      "end_ms": 19962,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "miles",
+      "start_ms": 19973,
+      "end_ms": 20303,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "per",
+      "start_ms": 20315,
+      "end_ms": 20492,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "hour.",
+      "start_ms": 20504,
+      "end_ms": 20822,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "After",
+      "start_ms": 21213,
+      "end_ms": 21477,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "a",
+      "start_ms": 21488,
+      "end_ms": 21523,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "month",
+      "start_ms": 21536,
+      "end_ms": 21748,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "of",
+      "start_ms": 21760,
+      "end_ms": 21843,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "chaos,",
+      "start_ms": 21854,
+      "end_ms": 22514,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "the",
+      "start_ms": 22656,
+      "end_ms": 22750,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "army",
+      "start_ms": 22762,
+      "end_ms": 23033,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "fired",
+      "start_ms": 23045,
+      "end_ms": 23446,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "nearly",
+      "start_ms": 23458,
+      "end_ms": 23765,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "ten",
+      "start_ms": 23776,
+      "end_ms": 23976,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "thousand",
+      "start_ms": 23988,
+      "end_ms": 24342,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "rounds",
+      "start_ms": 24354,
+      "end_ms": 24755,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "and",
+      "start_ms": 24767,
+      "end_ms": 24885,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "barely",
+      "start_ms": 24896,
+      "end_ms": 25250,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "dented",
+      "start_ms": 25262,
+      "end_ms": 25521,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "the",
+      "start_ms": 25533,
+      "end_ms": 25604,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "flock.",
+      "start_ms": 25616,
+      "end_ms": 26064,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "The",
+      "start_ms": 26413,
+      "end_ms": 26474,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "soldiers",
+      "start_ms": 26486,
+      "end_ms": 26922,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "retreated.",
+      "start_ms": 26934,
+      "end_ms": 27441,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "Parliament",
+      "start_ms": 27780,
+      "end_ms": 28240,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "mocked",
+      "start_ms": 28252,
+      "end_ms": 28523,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "them.",
+      "start_ms": 28535,
+      "end_ms": 28712,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "And",
+      "start_ms": 29054,
+      "end_ms": 29231,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "to",
+      "start_ms": 29243,
+      "end_ms": 29302,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "this",
+      "start_ms": 29313,
+      "end_ms": 29525,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "day,",
+      "start_ms": 29537,
+      "end_ms": 29844,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "the",
+      "start_ms": 29950,
+      "end_ms": 30021,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "emus",
+      "start_ms": 30033,
+      "end_ms": 30399,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "remain",
+      "start_ms": 30410,
+      "end_ms": 30799,
+      "beat_id": "beat_06"
+    },
+    {
+      "text": "undefeated.",
+      "start_ms": 30811,
+      "end_ms": 31365,
+      "beat_id": "beat_06"
+    }
+  ]
+}

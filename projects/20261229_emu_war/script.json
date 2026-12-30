@@ -1,0 +1,51 @@
+{
+  "video_id": "20261229_emu_war",
+  "title": "The Great Emu War of 1932",
+  "language": "en-US",
+  "voice": "en-US-AndrewNeural",
+  "theme": "warm_paper",
+  "beats": [
+    {
+      "id": "beat_01",
+      "narration": "In 1932, the Australian army went to war against twenty thousand giant birds.",
+      "pause_after_ms": 280,
+      "mood": "curious",
+      "visual_hint": "Confused stick figure facing a giant running emu, bold red stamp 1932: WAR VS BIRDS."
+    },
+    {
+      "id": "beat_02",
+      "narration": "Farmers were desperate. Massive emus were trampling wheat fields across Western Australia.",
+      "pause_after_ms": 240,
+      "mood": "curious",
+      "visual_hint": "Split comparison: panicking farmer on the left, wheat bundle and giant emu on the right."
+    },
+    {
+      "id": "beat_03",
+      "narration": "So the government sent real soldiers, armed with two machine guns and ten thousand rounds of ammo.",
+      "pause_after_ms": 260,
+      "mood": "intense",
+      "visual_hint": "Whiteboard briefing with Australia map, tripod machine gun, pointing narrator, and checklist."
+    },
+    {
+      "id": "beat_04",
+      "narration": "Easy win, right? Wrong. The emus split into tiny squads and outran the bullets at thirty miles per hour.",
+      "pause_after_ms": 340,
+      "mood": "sarcastic",
+      "visual_hint": "Two-character faceoff: shrugging soldier vs sprinting emu, red X and WRONG stamp."
+    },
+    {
+      "id": "beat_05",
+      "narration": "After a month of chaos, the army fired nearly ten thousand rounds and barely dented the flock.",
+      "pause_after_ms": 300,
+      "mood": "intense",
+      "visual_hint": "Split comparison: 10,000 rounds fired vs barely a dent with shocked soldier and emu."
+    },
+    {
+      "id": "beat_06",
+      "narration": "The soldiers retreated. Parliament mocked them. And to this day, the emus remain undefeated.",
+      "pause_after_ms": 450,
+      "mood": "relief",
+      "visual_hint": "Meme cutaway victory screen: trophy, emu, smug stick figure, scoreboard EMUS 1 ARMY 0."
+    }
+  ]
+}

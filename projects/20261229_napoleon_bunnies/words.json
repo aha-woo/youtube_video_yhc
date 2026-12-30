@@ -1,0 +1,1076 @@
+{
+  "video_id": "20261229_napoleon_bunnies",
+  "voice": "en-US-GuyNeural",
+  "sample_rate": 48000,
+  "total_duration_ms": 60919,
+  "beats": [
+    {
+      "beat_id": "beat_01",
+      "kind": "narration",
+      "text": "Napoleon Bonaparte conquered almost all of Europe. Yet in 1807, his most humiliating defeat came from three thousand fluffy bunnies.",
+      "mood": "epic",
+      "start_ms": 0,
+      "end_ms": 8239,
+      "speech_end_ms": 8019,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_02",
+      "kind": "chapter_card",
+      "text": "THE GRAND HUNT",
+      "mood": "baroque",
+      "start_ms": 8239,
+      "end_ms": 10039,
+      "speech_end_ms": 10039,
+      "word_boundary_source": "chapter_card_silence"
+    },
+    {
+      "beat_id": "beat_03",
+      "kind": "narration",
+      "text": "Fresh off signing the Treaties of Tilsit, Napoleon wanted to celebrate with a grand rabbit hunt on a lush French estate.",
+      "mood": "baroque",
+      "start_ms": 10039,
+      "end_ms": 15737,
+      "speech_end_ms": 15477,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_04",
+      "kind": "narration",
+      "text": "His chief of staff, Alexandre Berthier, went all out. He collected thousands of rabbits, set up cages, and invited the entire military brass.",
+      "mood": "curious",
+      "start_ms": 15737,
+      "end_ms": 24691,
+      "speech_end_ms": 24431,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_05",
+      "kind": "narration",
+      "text": "There was just one tiny mistake. Instead of wild hares, Berthier bought tame, farm-raised bunnies that were starving for dinner.",
+      "mood": "sarcastic",
+      "start_ms": 24691,
+      "end_ms": 31818,
+      "speech_end_ms": 31598,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_06",
+      "kind": "chapter_card",
+      "text": "THE FLUFFY AMBUSH",
+      "mood": "intense",
+      "start_ms": 31818,
+      "end_ms": 33618,
+      "speech_end_ms": 33618,
+      "word_boundary_source": "chapter_card_silence"
+    },
+    {
+      "beat_id": "beat_07",
+      "kind": "narration",
+      "text": "The moment the cages opened, the rabbits did not run away. They formed a relentless furry tidal wave and charged straight at the Emperor.",
+      "mood": "intense",
+      "start_ms": 33618,
+      "end_ms": 40993,
+      "speech_end_ms": 40713,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_08",
+      "kind": "narration",
+      "text": "At first, Napoleon laughed. Then the bunnies swarmed his boots, climbed his coat, and ignored every riding crop swung at them.",
+      "mood": "sarcastic",
+      "start_ms": 40993,
+      "end_ms": 48215,
+      "speech_end_ms": 47935,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_09",
+      "kind": "narration",
+      "text": "Outnumbered and overwhelmed, the master of Europe fled to his carriage, while determined rabbits leaped straight through the windows.",
+      "mood": "intense",
+      "start_ms": 48215,
+      "end_ms": 54287,
+      "speech_end_ms": 53987,
+      "word_boundary_source": "edge_tts_word_boundary"
+    },
+    {
+      "beat_id": "beat_10",
+      "kind": "narration",
+      "text": "His generals eventually shooed them off. Europe's greatest tactician was defeated by a petting zoo.",
+      "mood": "relief",
+      "start_ms": 54287,
+      "end_ms": 60670,
+      "speech_end_ms": 60190,
+      "word_boundary_source": "edge_tts_word_boundary"
+    }
+  ],
+  "words": [
+    {
+      "text": "Napoleon",
+      "start_ms": 0,
+      "end_ms": 505,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "Bonaparte",
+      "start_ms": 529,
+      "end_ms": 1060,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "conquered",
+      "start_ms": 1083,
+      "end_ms": 1508,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "almost",
+      "start_ms": 1531,
+      "end_ms": 1908,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "all",
+      "start_ms": 1932,
+      "end_ms": 2144,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "of",
+      "start_ms": 2168,
+      "end_ms": 2239,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "Europe.",
+      "start_ms": 2262,
+      "end_ms": 2628,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "Yet",
+      "start_ms": 3438,
+      "end_ms": 3638,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "in 1807",
+      "start_ms": 3663,
+      "end_ms": 4595,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "his",
+      "start_ms": 4736,
+      "end_ms": 4889,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "most",
+      "start_ms": 4913,
+      "end_ms": 5149,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "humiliating",
+      "start_ms": 5160,
+      "end_ms": 5773,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "defeat",
+      "start_ms": 5797,
+      "end_ms": 6151,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "came",
+      "start_ms": 6174,
+      "end_ms": 6386,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "from",
+      "start_ms": 6410,
+      "end_ms": 6575,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "three",
+      "start_ms": 6599,
+      "end_ms": 6799,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "thousand",
+      "start_ms": 6823,
+      "end_ms": 7236,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "fluffy",
+      "start_ms": 7259,
+      "end_ms": 7554,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "bunnies.",
+      "start_ms": 7566,
+      "end_ms": 7991,
+      "beat_id": "beat_01"
+    },
+    {
+      "text": "Fresh",
+      "start_ms": 10039,
+      "end_ms": 10255,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "off",
+      "start_ms": 10279,
+      "end_ms": 10409,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "signing",
+      "start_ms": 10432,
+      "end_ms": 10762,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "the",
+      "start_ms": 10786,
+      "end_ms": 10869,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "Treaties",
+      "start_ms": 10892,
+      "end_ms": 11269,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "of",
+      "start_ms": 11293,
+      "end_ms": 11364,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "Tilsit,",
+      "start_ms": 11388,
+      "end_ms": 11718,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "Napoleon",
+      "start_ms": 11883,
+      "end_ms": 12367,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "wanted",
+      "start_ms": 12390,
+      "end_ms": 12626,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "to",
+      "start_ms": 12649,
+      "end_ms": 12708,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "celebrate",
+      "start_ms": 12732,
+      "end_ms": 13251,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "with",
+      "start_ms": 13274,
+      "end_ms": 13392,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "a",
+      "start_ms": 13404,
+      "end_ms": 13463,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "grand",
+      "start_ms": 13475,
+      "end_ms": 13746,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "rabbit",
+      "start_ms": 13758,
+      "end_ms": 14029,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "hunt",
+      "start_ms": 14053,
+      "end_ms": 14253,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "on",
+      "start_ms": 14277,
+      "end_ms": 14383,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "a",
+      "start_ms": 14406,
+      "end_ms": 14453,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "lush",
+      "start_ms": 14477,
+      "end_ms": 14689,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "French estate",
+      "start_ms": 14713,
+      "end_ms": 15444,
+      "beat_id": "beat_03"
+    },
+    {
+      "text": "His",
+      "start_ms": 15737,
+      "end_ms": 15865,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "chief",
+      "start_ms": 15877,
+      "end_ms": 16113,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "of",
+      "start_ms": 16136,
+      "end_ms": 16230,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "staff,",
+      "start_ms": 16254,
+      "end_ms": 16631,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "Alexandre",
+      "start_ms": 16809,
+      "end_ms": 17387,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "Berthier,",
+      "start_ms": 17410,
+      "end_ms": 17917,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "went",
+      "start_ms": 18118,
+      "end_ms": 18295,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "all",
+      "start_ms": 18318,
+      "end_ms": 18518,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "out.",
+      "start_ms": 18542,
+      "end_ms": 18849,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "He",
+      "start_ms": 19671,
+      "end_ms": 19813,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "collected",
+      "start_ms": 19836,
+      "end_ms": 20249,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "thousands",
+      "start_ms": 20273,
+      "end_ms": 20698,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "of",
+      "start_ms": 20721,
+      "end_ms": 20804,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "rabbits,",
+      "start_ms": 20827,
+      "end_ms": 21216,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "set",
+      "start_ms": 21405,
+      "end_ms": 21594,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "up",
+      "start_ms": 21617,
+      "end_ms": 21723,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "cages,",
+      "start_ms": 21747,
+      "end_ms": 22148,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "and",
+      "start_ms": 22325,
+      "end_ms": 22455,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "invited",
+      "start_ms": 22466,
+      "end_ms": 22879,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "the",
+      "start_ms": 22902,
+      "end_ms": 22973,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "entire",
+      "start_ms": 22985,
+      "end_ms": 23410,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "military",
+      "start_ms": 23421,
+      "end_ms": 23928,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "brass.",
+      "start_ms": 23952,
+      "end_ms": 24400,
+      "beat_id": "beat_04"
+    },
+    {
+      "text": "There",
+      "start_ms": 24691,
+      "end_ms": 24768,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "was",
+      "start_ms": 24780,
+      "end_ms": 24922,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "just",
+      "start_ms": 24945,
+      "end_ms": 25181,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "one",
+      "start_ms": 25205,
+      "end_ms": 25429,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "tiny",
+      "start_ms": 25452,
+      "end_ms": 25759,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "mistake.",
+      "start_ms": 25771,
+      "end_ms": 26325,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "Instead",
+      "start_ms": 27148,
+      "end_ms": 27514,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "of",
+      "start_ms": 27525,
+      "end_ms": 27619,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "wild",
+      "start_ms": 27643,
+      "end_ms": 27926,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "hares,",
+      "start_ms": 27949,
+      "end_ms": 28279,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "Berthier",
+      "start_ms": 28445,
+      "end_ms": 28834,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "bought",
+      "start_ms": 28846,
+      "end_ms": 29058,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "tame,",
+      "start_ms": 29081,
+      "end_ms": 29399,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "farm-raised",
+      "start_ms": 29565,
+      "end_ms": 30084,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "bunnies",
+      "start_ms": 30107,
+      "end_ms": 30390,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "that",
+      "start_ms": 30414,
+      "end_ms": 30532,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "were",
+      "start_ms": 30556,
+      "end_ms": 30662,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "starving",
+      "start_ms": 30685,
+      "end_ms": 31062,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "for",
+      "start_ms": 31074,
+      "end_ms": 31204,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "dinner.",
+      "start_ms": 31216,
+      "end_ms": 31593,
+      "beat_id": "beat_05"
+    },
+    {
+      "text": "The",
+      "start_ms": 33618,
+      "end_ms": 33657,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "moment",
+      "start_ms": 33669,
+      "end_ms": 33976,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "the",
+      "start_ms": 33999,
+      "end_ms": 34105,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "cages",
+      "start_ms": 34129,
+      "end_ms": 34506,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "opened,",
+      "start_ms": 34530,
+      "end_ms": 34837,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "the",
+      "start_ms": 35013,
+      "end_ms": 35119,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "rabbits",
+      "start_ms": 35143,
+      "end_ms": 35520,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "did",
+      "start_ms": 35532,
+      "end_ms": 35685,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "not",
+      "start_ms": 35709,
+      "end_ms": 35909,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "run",
+      "start_ms": 35921,
+      "end_ms": 36063,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "away.",
+      "start_ms": 36087,
+      "end_ms": 36488,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "They",
+      "start_ms": 37322,
+      "end_ms": 37464,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "formed",
+      "start_ms": 37487,
+      "end_ms": 37770,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "a",
+      "start_ms": 37794,
+      "end_ms": 37829,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "relentless",
+      "start_ms": 37853,
+      "end_ms": 38360,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "furry",
+      "start_ms": 38371,
+      "end_ms": 38642,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "tidal",
+      "start_ms": 38666,
+      "end_ms": 38996,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "wave",
+      "start_ms": 39020,
+      "end_ms": 39268,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "and",
+      "start_ms": 39279,
+      "end_ms": 39385,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "charged",
+      "start_ms": 39397,
+      "end_ms": 39751,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "straight",
+      "start_ms": 39763,
+      "end_ms": 40058,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "at",
+      "start_ms": 40081,
+      "end_ms": 40152,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "the",
+      "start_ms": 40176,
+      "end_ms": 40259,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "Emperor.",
+      "start_ms": 40270,
+      "end_ms": 40713,
+      "beat_id": "beat_07"
+    },
+    {
+      "text": "At",
+      "start_ms": 40993,
+      "end_ms": 41106,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "first,",
+      "start_ms": 41129,
+      "end_ms": 41506,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "Napoleon",
+      "start_ms": 41636,
+      "end_ms": 42190,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "laughed.",
+      "start_ms": 42214,
+      "end_ms": 42674,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "Then",
+      "start_ms": 43485,
+      "end_ms": 43674,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "the",
+      "start_ms": 43697,
+      "end_ms": 43791,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "bunnies",
+      "start_ms": 43804,
+      "end_ms": 44099,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "swarmed",
+      "start_ms": 44122,
+      "end_ms": 44429,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "his",
+      "start_ms": 44452,
+      "end_ms": 44594,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "boots,",
+      "start_ms": 44617,
+      "end_ms": 44935,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "climbed",
+      "start_ms": 45077,
+      "end_ms": 45336,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "his",
+      "start_ms": 45348,
+      "end_ms": 45490,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "coat,",
+      "start_ms": 45513,
+      "end_ms": 45784,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "and",
+      "start_ms": 46020,
+      "end_ms": 46091,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "ignored",
+      "start_ms": 46115,
+      "end_ms": 46433,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "every",
+      "start_ms": 46457,
+      "end_ms": 46693,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "riding",
+      "start_ms": 46716,
+      "end_ms": 47034,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "crop",
+      "start_ms": 47046,
+      "end_ms": 47294,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "swung",
+      "start_ms": 47318,
+      "end_ms": 47577,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "at",
+      "start_ms": 47601,
+      "end_ms": 47672,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "them.",
+      "start_ms": 47683,
+      "end_ms": 47872,
+      "beat_id": "beat_08"
+    },
+    {
+      "text": "Outnumbered",
+      "start_ms": 48215,
+      "end_ms": 48717,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "and",
+      "start_ms": 48741,
+      "end_ms": 48824,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "overwhelmed,",
+      "start_ms": 48847,
+      "end_ms": 49378,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "the",
+      "start_ms": 49578,
+      "end_ms": 49661,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "master",
+      "start_ms": 49684,
+      "end_ms": 50050,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "of",
+      "start_ms": 50061,
+      "end_ms": 50120,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "Europe",
+      "start_ms": 50144,
+      "end_ms": 50415,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "fled",
+      "start_ms": 50427,
+      "end_ms": 50651,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "to",
+      "start_ms": 50675,
+      "end_ms": 50781,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "his",
+      "start_ms": 50804,
+      "end_ms": 50934,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "carriage,",
+      "start_ms": 50946,
+      "end_ms": 51335,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "while",
+      "start_ms": 51535,
+      "end_ms": 51688,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "determined",
+      "start_ms": 51700,
+      "end_ms": 52148,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "rabbits",
+      "start_ms": 52172,
+      "end_ms": 52561,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "leaped",
+      "start_ms": 52573,
+      "end_ms": 52785,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "straight",
+      "start_ms": 52797,
+      "end_ms": 53115,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "through",
+      "start_ms": 53139,
+      "end_ms": 53328,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "the",
+      "start_ms": 53340,
+      "end_ms": 53434,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "windows.",
+      "start_ms": 53446,
+      "end_ms": 53965,
+      "beat_id": "beat_09"
+    },
+    {
+      "text": "His",
+      "start_ms": 54287,
+      "end_ms": 54413,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "generals",
+      "start_ms": 54437,
+      "end_ms": 54885,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "eventually",
+      "start_ms": 54909,
+      "end_ms": 55393,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "shooed",
+      "start_ms": 55416,
+      "end_ms": 55699,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "them",
+      "start_ms": 55722,
+      "end_ms": 55864,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "off.",
+      "start_ms": 55876,
+      "end_ms": 56253,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "Europe's",
+      "start_ms": 57076,
+      "end_ms": 57489,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "greatest",
+      "start_ms": 57500,
+      "end_ms": 57901,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "tactician",
+      "start_ms": 57925,
+      "end_ms": 58467,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "was",
+      "start_ms": 58491,
+      "end_ms": 58656,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "defeated",
+      "start_ms": 58679,
+      "end_ms": 59115,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "by",
+      "start_ms": 59139,
+      "end_ms": 59281,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "a",
+      "start_ms": 59304,
+      "end_ms": 59387,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "petting",
+      "start_ms": 59411,
+      "end_ms": 59718,
+      "beat_id": "beat_10"
+    },
+    {
+      "text": "zoo.",
+      "start_ms": 59741,
+      "end_ms": 60118,
+      "beat_id": "beat_10"
+    }
+  ]
+}

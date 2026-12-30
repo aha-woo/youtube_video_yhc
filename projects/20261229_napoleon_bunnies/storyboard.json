@@ -1,0 +1,474 @@
+{
+  "video_id": "20261229_napoleon_bunnies",
+  "title": "The Day 3,000 Rabbits Attacked Napoleon (1807)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "theme": "warm_paper",
+  "thumbnail": {
+    "badge": "1807",
+    "title_line1": "NAPOLEON VS",
+    "title_line2": "3,000 BUNNIES",
+    "tag": "REAL HISTORY!",
+    "left_asset": "stick_napoleon",
+    "right_asset": "prop_bunny",
+    "background_file": "bg_bunny_stampede"
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "beat_id": "beat_01",
+      "layout": "narrator_bg",
+      "transition": "fade_paper",
+      "transition_sfx": "trumpet",
+      "title": "EUROPE · 1807",
+      "background": {
+        "kind": "image",
+        "asset_id": "bg_1807_tilsit_camp",
+        "dim": 0.34,
+        "ken_burns": "zoom_in"
+      },
+      "camera": {
+        "zoom_from": 1.0,
+        "zoom_to": 1.04,
+        "shake_word": "defeat"
+      },
+      "elements": [
+        {
+          "id": "s1_napoleon",
+          "type": "character",
+          "slot": "narrator_left",
+          "asset_id": "stick_napoleon",
+          "animation": "pop_in",
+          "sfx": "pop",
+          "scale": 1.04,
+          "label": "NAPOLEON"
+        },
+        {
+          "id": "s1_bunny",
+          "type": "prop",
+          "slot": "float_prop",
+          "asset_id": "prop_bunny",
+          "cue_word": "three",
+          "animation": "slide_right",
+          "sfx": "whoosh",
+          "scale": 1.06,
+          "label": "3,000 BUNNIES"
+        },
+        {
+          "id": "s1_stamp",
+          "type": "kinetic_text",
+          "slot": "top_banner",
+          "text": "1807: 3,000 BUNNIES",
+          "style": "stamp_red",
+          "cue_word": "humiliating",
+          "animation": "pop_in",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "beat_id": "beat_02",
+      "layout": "chapter_card",
+      "transition": "wipe_left",
+      "transition_sfx": "page_turn",
+      "chapter_number": "CHAPTER 01",
+      "title": "THE GRAND HUNT",
+      "chapter_subtitle": "July 1807 · After the Treaties of Tilsit",
+      "background": {
+        "kind": "image",
+        "asset_id": "bg_french_estate_meadow",
+        "dim": 0.56,
+        "ken_burns": "pan_left"
+      },
+      "camera": { "zoom_from": 1.0, "zoom_to": 1.03 },
+      "elements": []
+    },
+    {
+      "id": "scene_03",
+      "beat_id": "beat_03",
+      "layout": "narrator_bg",
+      "transition": "fade_paper",
+      "title": "TREATIES OF TILSIT",
+      "background": {
+        "kind": "image",
+        "asset_id": "bg_french_estate_meadow",
+        "dim": 0.28,
+        "ken_burns": "pan_right"
+      },
+      "camera": { "zoom_from": 1.0, "zoom_to": 1.03 },
+      "elements": [
+        {
+          "id": "s3_napoleon",
+          "type": "character",
+          "slot": "narrator_left",
+          "asset_id": "stick_napoleon",
+          "animation": "slide_left",
+          "sfx": "whoosh",
+          "scale": 1.02
+        },
+        {
+          "id": "s3_hat",
+          "type": "prop",
+          "slot": "float_prop",
+          "asset_id": "prop_bicorne",
+          "cue_word": "celebrate",
+          "animation": "pop_in",
+          "sfx": "ding",
+          "scale": 0.94
+        },
+        {
+          "id": "s3_badge",
+          "type": "kinetic_text",
+          "slot": "bottom_badge",
+          "text": "VICTORY CELEBRATION HUNT",
+          "style": "highlight_yellow",
+          "cue_word": "grand",
+          "animation": "pop_in",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "beat_id": "beat_04",
+      "layout": "whiteboard_list",
+      "transition": "wipe_left",
+      "transition_sfx": "page_turn",
+      "title": "BERTHIER'S SETUP",
+      "background": { "kind": "paper" },
+      "camera": { "zoom_from": 1.0, "zoom_to": 1.04 },
+      "elements": [
+        {
+          "id": "s4_point",
+          "type": "character",
+          "slot": "left",
+          "asset_id": "stick_point",
+          "animation": "pop_in",
+          "sfx": "whoosh",
+          "scale": 1.04
+        },
+        {
+          "id": "s4_board",
+          "type": "bullet_list",
+          "slot": "board",
+          "items": [
+            "Thousands of Rabbits",
+            "Rows of Wooden Cages",
+            "Entire Military Brass"
+          ],
+          "cue_word": "collected",
+          "sfx": "scribble"
+        },
+        {
+          "id": "s4_cage",
+          "type": "prop",
+          "slot": "corner_top_right",
+          "asset_id": "prop_cage",
+          "cue_word": "cages",
+          "animation": "draw_on",
+          "sfx": "pop",
+          "scale": 0.92
+        },
+        {
+          "id": "s4_bunny",
+          "type": "prop",
+          "slot": "right",
+          "asset_id": "prop_bunny",
+          "cue_word": "rabbits",
+          "animation": "slide_up",
+          "sfx": "pop",
+          "scale": 0.92
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "beat_id": "beat_05",
+      "layout": "split_compare",
+      "transition": "zoom_cut",
+      "transition_sfx": "error",
+      "title": "ONE TINY MISTAKE",
+      "left_label": "EXPECTED",
+      "right_label": "ACTUALLY BOUGHT",
+      "background": { "kind": "paper" },
+      "camera": { "zoom_from": 1.0, "zoom_to": 1.04 },
+      "elements": [
+        {
+          "id": "s5_think",
+          "type": "character",
+          "slot": "left",
+          "asset_id": "stick_think",
+          "animation": "slide_left",
+          "sfx": "whoosh",
+          "scale": 1.0
+        },
+        {
+          "id": "s5_left_txt",
+          "type": "kinetic_text",
+          "slot": "accent_left",
+          "text": "WILD HARES",
+          "style": "headline",
+          "cue_word": "wild",
+          "animation": "pop_in",
+          "sfx": "pop"
+        },
+        {
+          "id": "s5_bunny",
+          "type": "prop",
+          "slot": "right",
+          "asset_id": "prop_bunny",
+          "cue_word": "tame",
+          "animation": "pop_in",
+          "sfx": "thud",
+          "scale": 0.96
+        },
+        {
+          "id": "s5_shrug",
+          "type": "prop",
+          "slot": "accent_right",
+          "asset_id": "stick_shrug",
+          "cue_word": "berthier",
+          "animation": "slide_right",
+          "sfx": "pop",
+          "scale": 0.92
+        },
+        {
+          "id": "s5_badge",
+          "type": "kinetic_text",
+          "slot": "bottom_badge",
+          "text": "STARVING FOR DINNER",
+          "style": "highlight_yellow",
+          "cue_word": "starving",
+          "animation": "pop_in",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "beat_id": "beat_06",
+      "layout": "chapter_card",
+      "transition": "wipe_left",
+      "transition_sfx": "drumroll",
+      "chapter_number": "CHAPTER 02",
+      "title": "THE FLUFFY AMBUSH",
+      "chapter_subtitle": "When Dinner Fights Back",
+      "background": {
+        "kind": "image",
+        "asset_id": "bg_bunny_stampede",
+        "dim": 0.58,
+        "ken_burns": "zoom_in"
+      },
+      "camera": { "zoom_from": 1.0, "zoom_to": 1.04 },
+      "elements": []
+    },
+    {
+      "id": "scene_07",
+      "beat_id": "beat_07",
+      "layout": "clip_narrator",
+      "transition": "zoom_cut",
+      "transition_sfx": "whoosh",
+      "title": "LIVE RECREATION",
+      "background": {
+        "kind": "video",
+        "asset_id": "clip_bunny_charge",
+        "dim": 0.16,
+        "ken_burns": "static"
+      },
+      "camera": {
+        "zoom_from": 1.0,
+        "zoom_to": 1.0,
+        "shake_word": "charged"
+      },
+      "elements": [
+        {
+          "id": "s7_shocked",
+          "type": "character",
+          "slot": "narrator_right",
+          "asset_id": "stick_shocked",
+          "animation": "pop_in",
+          "sfx": "error",
+          "scale": 1.02,
+          "label": "THE EMPEROR"
+        },
+        {
+          "id": "s7_cage",
+          "type": "prop",
+          "slot": "float_prop",
+          "asset_id": "prop_cage",
+          "animation": "slide_left",
+          "sfx": "pop",
+          "scale": 0.88
+        },
+        {
+          "id": "s7_stamp",
+          "type": "kinetic_text",
+          "slot": "top_banner",
+          "text": "FURRY TIDAL WAVE!",
+          "style": "stamp_red",
+          "cue_word": "tidal",
+          "animation": "pop_in",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "id": "scene_08",
+      "beat_id": "beat_08",
+      "layout": "narrator_bg",
+      "transition": "fade_paper",
+      "title": "ZERO FEAR",
+      "background": {
+        "kind": "image",
+        "asset_id": "bg_bunny_stampede",
+        "dim": 0.34,
+        "ken_burns": "zoom_out"
+      },
+      "camera": { "zoom_from": 1.0, "zoom_to": 1.03 },
+      "elements": [
+        {
+          "id": "s8_laugh",
+          "type": "character",
+          "slot": "narrator_left",
+          "asset_id": "stick_laugh",
+          "animation": "pop_in",
+          "sfx": "pop",
+          "scale": 1.02
+        },
+        {
+          "id": "s8_bunny",
+          "type": "prop",
+          "slot": "float_prop",
+          "asset_id": "prop_bunny",
+          "cue_word": "swarmed",
+          "animation": "slide_right",
+          "sfx": "whoosh",
+          "scale": 1.08
+        },
+        {
+          "id": "s8_badge",
+          "type": "kinetic_text",
+          "slot": "bottom_badge",
+          "text": "SWARMED HIS BOOTS",
+          "style": "highlight_yellow",
+          "cue_word": "boots",
+          "animation": "pop_in",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "id": "scene_09",
+      "beat_id": "beat_09",
+      "layout": "narrator_bg",
+      "transition": "wipe_left",
+      "transition_sfx": "whoosh",
+      "title": "STRATEGIC RETREAT",
+      "background": {
+        "kind": "image",
+        "asset_id": "bg_carriage_retreat",
+        "dim": 0.30,
+        "ken_burns": "pan_left"
+      },
+      "camera": {
+        "zoom_from": 1.0,
+        "zoom_to": 1.05,
+        "shake_word": "fled"
+      },
+      "elements": [
+        {
+          "id": "s9_panic",
+          "type": "character",
+          "slot": "narrator_left",
+          "asset_id": "stick_panic",
+          "animation": "slide_left",
+          "sfx": "error",
+          "scale": 1.02
+        },
+        {
+          "id": "s9_bunny",
+          "type": "prop",
+          "slot": "float_prop",
+          "asset_id": "prop_bunny",
+          "cue_word": "leaped",
+          "animation": "slide_right",
+          "sfx": "pop",
+          "scale": 0.96
+        },
+        {
+          "id": "s9_stamp",
+          "type": "kinetic_text",
+          "slot": "top_banner",
+          "text": "FULL RETREAT!",
+          "style": "stamp_red",
+          "cue_word": "fled",
+          "animation": "pop_in",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "id": "scene_10",
+      "beat_id": "beat_10",
+      "layout": "meme_cutaway",
+      "transition": "zoom_cut",
+      "transition_sfx": "ding",
+      "title": "OFFICIAL RESULT",
+      "background": { "kind": "paper" },
+      "camera": { "zoom_from": 1.0, "zoom_to": 1.06 },
+      "elements": [
+        {
+          "id": "s10_bunny",
+          "type": "prop",
+          "slot": "hero_left",
+          "asset_id": "prop_bunny",
+          "animation": "pop_in",
+          "sfx": "whoosh",
+          "scale": 1.04
+        },
+        {
+          "id": "s10_trophy",
+          "type": "symbol",
+          "slot": "center",
+          "asset_id": "symbol_trophy",
+          "cue_word": "greatest",
+          "animation": "pop_in",
+          "sfx": "ding",
+          "scale": 0.96
+        },
+        {
+          "id": "s10_smug",
+          "type": "character",
+          "slot": "hero_right",
+          "asset_id": "stick_smug",
+          "cue_word": "defeated",
+          "animation": "slide_right",
+          "sfx": "pop",
+          "scale": 1.04
+        },
+        {
+          "id": "s10_score",
+          "type": "kinetic_text",
+          "slot": "top_banner",
+          "text": "BUNNIES: 1   NAPOLEON: 0",
+          "style": "stamp_red",
+          "cue_word": "defeated",
+          "animation": "pop_in",
+          "sfx": "thud"
+        },
+        {
+          "id": "s10_badge",
+          "type": "kinetic_text",
+          "slot": "bottom_badge",
+          "text": "DEFEATED BY A PETTING ZOO",
+          "style": "highlight_yellow",
+          "cue_word": "petting",
+          "animation": "slide_up",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

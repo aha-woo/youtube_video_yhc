@@ -1,0 +1,221 @@
+{
+  "version": 2,
+  "assets": [
+    {
+      "id": "baroque_harpsichord_01",
+      "kind": "bgm",
+      "mood": "baroque",
+      "tags": [
+        "loop",
+        "harpsichord",
+        "europe",
+        "1800s"
+      ],
+      "duration_ms": 24000,
+      "file": "assets/bgm/baroque_harpsichord_01.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Lively baroque harpsichord and pizzicato loop for royal history."
+    },
+    {
+      "id": "curious_pizzicato_01",
+      "kind": "bgm",
+      "mood": "curious",
+      "tags": [
+        "loop",
+        "pizzicato",
+        "explainer",
+        "history"
+      ],
+      "duration_ms": 24000,
+      "file": "assets/bgm/curious_pizzicato_01.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Upbeat curious plucked loop for hooks and setup."
+    },
+    {
+      "id": "epic_tension_01",
+      "kind": "bgm",
+      "mood": "epic",
+      "tags": [
+        "loop",
+        "epic",
+        "empire",
+        "intro"
+      ],
+      "duration_ms": 20000,
+      "file": "assets/bgm/epic_tension_01.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Stately low strings and timpani pulse for dramatic openings."
+    },
+    {
+      "id": "intense_march_01",
+      "kind": "bgm",
+      "mood": "intense",
+      "tags": [
+        "loop",
+        "tension",
+        "march",
+        "battle"
+      ],
+      "duration_ms": 22500,
+      "file": "assets/bgm/intense_march_01.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Driving low-end marching pulse for conflict and stakes."
+    },
+    {
+      "id": "relief_warm_01",
+      "kind": "bgm",
+      "mood": "relief",
+      "tags": [
+        "loop",
+        "warm",
+        "outro",
+        "resolve"
+      ],
+      "duration_ms": 20870,
+      "file": "assets/bgm/relief_warm_01.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Warm electric-piano chord progression for payoffs and outros."
+    },
+    {
+      "id": "sarcastic_quirky_01",
+      "kind": "bgm",
+      "mood": "sarcastic",
+      "tags": [
+        "loop",
+        "quirky",
+        "comedy",
+        "irony"
+      ],
+      "duration_ms": 25714,
+      "file": "assets/bgm/sarcastic_quirky_01.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Cheeky syncopated bounce for ironic twists."
+    },
+    {
+      "id": "ding",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "tip",
+        "highlight",
+        "chime"
+      ],
+      "duration_ms": 480,
+      "file": "assets/sfx/ding.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Warm bell chime for key callouts and wins."
+    },
+    {
+      "id": "drumroll",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "suspense",
+        "chapter",
+        "reveal"
+      ],
+      "duration_ms": 680,
+      "file": "assets/sfx/drumroll.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Taut accelerating snare drumroll for reveals."
+    },
+    {
+      "id": "error",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "wrong",
+        "fail",
+        "comedy"
+      ],
+      "duration_ms": 320,
+      "file": "assets/sfx/error.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Comical two-note descending buzz for wrong twists."
+    },
+    {
+      "id": "page_turn",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "transition",
+        "chapter",
+        "paper"
+      ],
+      "duration_ms": 300,
+      "file": "assets/sfx/page_turn.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Crisp papery page flip for chapter transitions."
+    },
+    {
+      "id": "pop",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "ui",
+        "enter",
+        "bubble"
+      ],
+      "duration_ms": 140,
+      "file": "assets/sfx/pop.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Crisp upward bubble pop for element entrances."
+    },
+    {
+      "id": "scribble",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "draw",
+        "marker",
+        "sketch"
+      ],
+      "duration_ms": 380,
+      "file": "assets/sfx/scribble.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Three-stroke marker scribble on paper."
+    },
+    {
+      "id": "thud",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "stamp",
+        "impact",
+        "punch"
+      ],
+      "duration_ms": 240,
+      "file": "assets/sfx/thud.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Punchy low-end stamp thud for emphasis."
+    },
+    {
+      "id": "trumpet",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "fanfare",
+        "royal",
+        "napoleon"
+      ],
+      "duration_ms": 460,
+      "file": "assets/sfx/trumpet.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Short comical brass fanfare flourish."
+    },
+    {
+      "id": "whoosh",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "transition",
+        "slide",
+        "air"
+      ],
+      "duration_ms": 260,
+      "file": "assets/sfx/whoosh.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Filtered air/paper whoosh for scene wipes and slides."
+    }
+  ]
+}

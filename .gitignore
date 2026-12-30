@@ -1,0 +1,10 @@
+# Platform-specific & generated artifacts
+remotion-studio/node_modules/
+remotion-studio/public/
+pipeline/__pycache__/
+.venv/
+.env
+outputs/*/raw_video.mp4
+outputs/*/render_props.json
+.DS_Store
+Thumbs.db
