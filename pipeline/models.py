@@ -125,6 +125,7 @@ class BackgroundConfig(BaseModel):
     file: Optional[str] = None
     dim: float = Field(default=0.25, ge=0.0, le=0.9)
     ken_burns: KenBurnsType = "zoom_in"
+    generate_prompt: Optional[str] = None
 
 
 class TimelineMilestone(BaseModel):
@@ -226,7 +227,9 @@ class ThumbnailConfig(BaseModel):
     tag: str = "TRUE STORY!"
     left_asset: str
     right_asset: str
+    left_accessory: Optional[str] = None
     left_asset_path: Optional[str] = None
+    left_accessory_path: Optional[str] = None
     right_asset_path: Optional[str] = None
     background_file: Optional[str] = None
     background_path: Optional[str] = None
@@ -399,5 +402,6 @@ class StoryboardFile(BaseModel):
     width: int = 1920
     height: int = 1080
     theme: str = "warm_paper"
+    art_direction: Optional[str] = None
     thumbnail: Optional[ThumbnailConfig] = None
     scenes: list[StoryboardScene]

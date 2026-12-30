@@ -91,7 +91,9 @@ export interface ThumbnailConfig {
   tag: string;
   left_asset: string;
   right_asset: string;
+  left_accessory?: string | null;
   left_asset_path?: string | null;
+  left_accessory_path?: string | null;
   right_asset_path?: string | null;
   background_file?: string | null;
   background_path?: string | null;

@@ -385,24 +385,35 @@ async def _generate_project_voice(
                 boundary_source_name = "elevenlabs_char_alignment"
             else:
                 used_voice = voice
-                boundaries = []
-                last_exc: Exception | None = None
-                for attempt in range(1, 4):
-                    try:
-                        boundaries = await _synth_beat(beat.narration, used_voice, rate, mp3_path)
-                        last_exc = None
-                        break
-                    except Exception as exc:
-                        last_exc = exc
-                        if used_voice != FALLBACK_VOICE:
-                            print(f"[warn] Voice {used_voice} failed on {beat.id} ({exc}); switching to {FALLBACK_VOICE}")
-                            used_voice = FALLBACK_VOICE
-                        else:
-                            wait_s = 1.5 * attempt
-                            print(f"[warn] Edge-TTS failed on {beat.id} (attempt {attempt}/3: {exc}); retrying in {wait_s:.1f}s...")
+                cache_key_raw = f"edge_tts|{used_voice}|{rate}|{beat.narration}"
+                cache_hash = hashlib.sha256(cache_key_raw.encode("utf-8")).hexdigest()[:16]
+                cached_mp3 = cache_dir / f"edge_{beat.id}_{cache_hash}.mp3"
+                cached_align = cache_dir / f"edge_{beat.id}_{cache_hash}.json"
+                if cached_mp3.exists() and cached_align.exists():
+                    shutil.copy2(cached_mp3, mp3_path)
+                    boundaries = json.loads(cached_align.read_text(encoding="utf-8"))
+                    cache_hits += 1
+                else:
+                    boundaries = []
+                    last_exc: Exception | None = None
+                    for attempt in range(1, 6):
+                        try:
+                            boundaries = await _synth_beat(beat.narration, used_voice, rate, mp3_path)
+                            last_exc = None
+                            break
+                        except Exception as exc:
+                            last_exc = exc
+                            if attempt == 2 and used_voice != FALLBACK_VOICE:
+                                print(f"[warn] Voice {used_voice} failed on {beat.id} ({exc}); switching to {FALLBACK_VOICE}")
+                                used_voice = FALLBACK_VOICE
+                            wait_s = min(10.0, 2.0 * attempt)
+                            print(f"[warn] Edge-TTS failed on {beat.id} (attempt {attempt}/5: {exc}); retrying in {wait_s:.1f}s...")
                             await asyncio.sleep(wait_s)
-                if last_exc is not None:
-                    raise RuntimeError(f"Edge-TTS failed on {beat.id} after 3 retries: {last_exc}") from last_exc
+                    if last_exc is not None:
+                        raise RuntimeError(f"Edge-TTS failed on {beat.id} after 5 retries: {last_exc}") from last_exc
+                    shutil.copy2(mp3_path, cached_mp3)
+                    cached_align.write_text(json.dumps(boundaries, ensure_ascii=False), encoding="utf-8")
+                    await asyncio.sleep(0.35)
                 voice = used_voice
                 boundary_source_name = "edge_tts_word_boundary"
 

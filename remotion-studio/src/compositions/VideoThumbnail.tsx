@@ -78,17 +78,17 @@ export const VideoThumbnail: React.FC = () => {
         />
       )}
 
-      {/* Year badge */}
+      {/* Top-left curiosity eyebrow badge */}
       <div
         style={{
           position: "absolute",
-          top: 38,
+          top: 32,
           left: 48,
-          padding: "10px 26px",
+          padding: "8px 24px",
           backgroundColor: THEME.ink,
           color: THEME.yellow,
           fontFamily: THEME.fontStamp,
-          fontSize: 42,
+          fontSize: 40,
           letterSpacing: "0.08em",
           borderRadius: 12,
           transform: "rotate(-3deg)",
@@ -99,12 +99,12 @@ export const VideoThumbnail: React.FC = () => {
         {cfg.badge}
       </div>
 
-      {/* Main oversized punch title */}
+      {/* Main oversized CTR punch title */}
       <div
         style={{
           position: "absolute",
-          top: 118,
-          left: 48,
+          top: 112,
+          left: 46,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
@@ -115,8 +115,13 @@ export const VideoThumbnail: React.FC = () => {
         <div
           style={{
             fontFamily: THEME.fontStamp,
-            fontSize: cfg.title_line1.length >= 12 ? 78 : cfg.title_line1.length >= 9 ? 94 : 108,
-            lineHeight: 0.96,
+            fontSize:
+              cfg.title_line1.length >= 12
+                ? 76
+                : cfg.title_line1.length >= 9
+                ? 94
+                : 108,
+            lineHeight: 0.94,
             color: THEME.ink,
             letterSpacing: "0.02em",
             textShadow: `5px 5px 0px ${THEME.paperCard}`,
@@ -128,12 +133,19 @@ export const VideoThumbnail: React.FC = () => {
         <div
           style={{
             fontFamily: THEME.fontStamp,
-            fontSize: cfg.title_line2.length >= 12 ? 84 : cfg.title_line2.length >= 9 ? 102 : 126,
-            lineHeight: 0.94,
+            fontSize:
+              cfg.title_line2.length >= 12
+                ? 84
+                : cfg.title_line2.length >= 10
+                ? 104
+                : cfg.title_line2.length >= 8
+                ? 128
+                : 158,
+            lineHeight: 0.92,
             color: THEME.red,
             letterSpacing: "0.02em",
-            textShadow: `6px 6px 0px ${THEME.ink}`,
-            marginTop: 8,
+            textShadow: `7px 7px 0px ${THEME.ink}`,
+            marginTop: 6,
             whiteSpace: "nowrap",
           }}
         >
@@ -141,53 +153,77 @@ export const VideoThumbnail: React.FC = () => {
         </div>
       </div>
 
-      {/* Left foreground character */}
-      <Img
-        src={staticFile(leftPath)}
+      {/* Left foreground character (+ optional theme accessory inside unified sticker outline) */}
+      <div
         style={{
           position: "absolute",
-          left: 118,
-          bottom: 10,
-          width: 350,
-          height: 350,
-          objectFit: "contain",
+          left: 112,
+          bottom: 4,
+          width: 348,
+          height: 348,
           filter: hasBg ? STICKER : undefined,
           zIndex: 4,
         }}
-      />
+      >
+        <Img
+          src={staticFile(leftPath)}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+          }}
+        />
+        {cfg.left_accessory_path && (
+          <Img
+            src={staticFile(cfg.left_accessory_path)}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              pointerEvents: "none",
+            }}
+          />
+        )}
+      </div>
 
       {/* Right foreground prop/enemy */}
       <Img
         src={staticFile(rightPath)}
         style={{
           position: "absolute",
-          right: 48,
-          bottom: 18,
-          width: 490,
-          height: 490,
+          right: 42,
+          bottom: 16,
+          width: 430,
+          height: 430,
           objectFit: "contain",
-          transform: "rotate(-4deg)",
+          transform: "rotate(-5deg)",
           filter: hasBg ? STICKER : undefined,
           zIndex: 4,
         }}
       />
 
-      {/* Corner badge */}
+      {/* High-contrast mobile-legible corner stamp */}
       <div
         style={{
           position: "absolute",
-          right: 48,
-          top: 38,
-          backgroundColor: THEME.paperCard,
-          border: `5px solid ${THEME.ink}`,
+          right: 44,
+          top: 34,
+          backgroundColor: THEME.yellow,
+          border: `6px solid ${THEME.ink}`,
           borderRadius: 18,
-          padding: "8px 22px",
+          padding: "10px 26px",
           fontFamily: THEME.fontStamp,
-          fontSize: 34,
-          color: THEME.red,
+          fontSize: cfg.tag.length >= 12 ? 38 : 48,
+          letterSpacing: "0.04em",
+          color: THEME.ink,
           transform: "rotate(5deg)",
-          boxShadow: `6px 6px 0px ${THEME.ink}`,
+          boxShadow: `8px 8px 0px ${THEME.red}`,
           zIndex: 5,
+          whiteSpace: "nowrap",
         }}
       >
         {cfg.tag}

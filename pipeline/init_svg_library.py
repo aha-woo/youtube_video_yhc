@@ -824,6 +824,126 @@ PROP_SVGS.extend([
             ])
         ),
     ),
+    (
+        "prop_eiffel_tower",
+        "prop",
+        "Iconic hand-drawn Eiffel Tower with warm iron lattice and base arch (floating, no ground shadow).",
+        ["eiffel", "tower", "paris", "france", "landmark", "steel"],
+        _svg(
+            "\n".join([
+                # top antenna & observation spire
+                f'  <path d="M256 44 L256 96" stroke="{INK}" stroke-width="10" />',
+                f'  <rect x="234" y="96" width="44" height="18" rx="4" fill="{YELLOW}" stroke="{INK}" stroke-width="8" />',
+                # main tapering iron body
+                f'  <path d="M240 114 C236 226 196 346 132 454 L184 454 C202 400 222 372 256 372 C290 372 310 400 328 454 L380 454 C316 346 276 226 272 114 Z" fill="#8C6D53" stroke="{INK}" stroke-width="11" />',
+                # second deck & first deck platforms
+                f'  <rect x="206" y="232" width="100" height="22" rx="6" fill="{YELLOW}" stroke="{INK}" stroke-width="8" />',
+                f'  <rect x="172" y="330" width="168" height="26" rx="6" fill="{YELLOW}" stroke="{INK}" stroke-width="8" />',
+                # decorative cross-bracing lattice lines
+                '  <path d="M236 164 L276 164 M228 202 L284 202 M214 282 L298 282 M234 140 L278 228 M278 140 L234 228 M208 256 L304 328 M304 256 L208 328" stroke-width="6.5" />',
+                # graceful arch under first deck
+                f'  <path d="M180 454 C194 388 222 366 256 366 C290 366 318 388 332 454" stroke="{INK}" stroke-width="10" />',
+            ])
+        ),
+    ),
+    (
+        "prop_money_suitcase",
+        "prop",
+        "Vintage brown leather briefcase bursting open with green banknote stacks (floating, no ground shadow).",
+        ["money", "suitcase", "cash", "bribe", "scam", "finance"],
+        _svg(
+            "\n".join([
+                # flying/bursting banknote stacks sticking out top
+                f'  <rect x="136" y="140" width="96" height="58" rx="6" fill="#6AA84F" stroke="{INK}" stroke-width="9" transform="rotate(-10 184 169)" />',
+                f'  <rect x="218" y="124" width="106" height="62" rx="6" fill="#7EC262" stroke="{INK}" stroke-width="9" transform="rotate(4 271 155)" />',
+                f'  <rect x="288" y="146" width="92" height="56" rx="6" fill="#6AA84F" stroke="{INK}" stroke-width="9" transform="rotate(14 334 174)" />',
+                f'  <circle cx="270" cy="156" r="14" fill="{YELLOW}" stroke="{INK}" stroke-width="6" />',
+                # suitcase handle
+                f'  <path d="M212 204 C212 170 300 170 300 204" stroke="{INK}" stroke-width="11" />',
+                # leather briefcase body
+                f'  <rect x="104" y="206" width="304" height="206" rx="22" fill="#8B5A3C" stroke="{INK}" stroke-width="11" />',
+                # leather straps & brass clasps
+                f'  <rect x="158" y="206" width="30" height="206" fill="#6B4229" stroke="{INK}" stroke-width="8" />',
+                f'  <rect x="324" y="206" width="30" height="206" fill="#6B4229" stroke="{INK}" stroke-width="8" />',
+                f'  <rect x="152" y="284" width="42" height="32" rx="6" fill="{YELLOW}" stroke="{INK}" stroke-width="7" />',
+                f'  <rect x="318" y="284" width="42" height="32" rx="6" fill="{YELLOW}" stroke="{INK}" stroke-width="7" />',
+                f'  <path d="M104 274 L408 274" stroke="{INK}" stroke-width="8" />',
+            ])
+        ),
+    ),
+    (
+        "prop_money_box",
+        "prop",
+        "Mysterious mahogany Rumanian Money Box contraption with brass cranks and protruding bill (floating, no ground shadow).",
+        ["box", "money", "machine", "scam", "lustig", "vintage"],
+        _svg(
+            "\n".join([
+                # protruding crisp green banknote out of front slot
+                f'  <path d="M196 320 L316 320 L330 404 L182 404 Z" fill="#7EC262" stroke="{INK}" stroke-width="9" />',
+                f'  <circle cx="256" cy="362" r="18" fill="{YELLOW}" stroke="{INK}" stroke-width="6" />',
+                # polished mahogany box body
+                f'  <rect x="128" y="156" width="256" height="186" rx="18" fill="#7B3F24" stroke="{INK}" stroke-width="11" />',
+                # top brass lid trim + mystery dials
+                f'  <rect x="148" y="176" width="216" height="58" rx="10" fill="#9E5634" stroke="{INK}" stroke-width="8" />',
+                f'  <circle cx="196" cy="205" r="18" fill="{YELLOW}" stroke="{INK}" stroke-width="7" />',
+                f'  <circle cx="256" cy="205" r="18" fill="{YELLOW}" stroke="{INK}" stroke-width="7" />',
+                f'  <circle cx="316" cy="205" r="18" fill="{YELLOW}" stroke="{INK}" stroke-width="7" />',
+                # output slot
+                f'  <rect x="176" y="294" width="160" height="26" rx="8" fill="{INK}" stroke="none" />',
+                # brass side crank handle
+                f'  <path d="M384 248 L428 248 L428 192" stroke="{YELLOW}" stroke-width="14" />',
+                f'  <path d="M384 248 L428 248 L428 192" stroke="{INK}" stroke-width="7" />',
+                f'  <circle cx="428" cy="186" r="16" fill="{RED}" stroke="{INK}" stroke-width="8" />',
+            ])
+        ),
+    ),
+    (
+        "prop_secret_folder",
+        "prop",
+        "Confidential manila government dossier folder with red wax seal (floating, no ground shadow).",
+        ["secret", "dossier", "folder", "government", "forged", "document"],
+        _svg(
+            "\n".join([
+                # folder tab
+                f'  <path d="M116 146 L116 112 C116 98 128 92 142 92 L248 92 L274 134 L396 134 C408 134 416 142 416 154 L416 392 C416 408 404 418 388 418 L124 418 C108 418 98 408 98 392 L98 146 Z" fill="#EAD5A6" stroke="{INK}" stroke-width="11" />',
+                # peeking white official document sheet
+                f'  <rect x="136" y="138" width="248" height="44" rx="6" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="8" />',
+                # front flap
+                f'  <rect x="98" y="168" width="318" height="250" rx="18" fill="#F2E2BC" stroke="{INK}" stroke-width="11" />',
+                # red classified box + stripes
+                f'  <rect x="140" y="212" width="166" height="54" rx="8" fill="{PAPER_WHITE}" stroke="{RED}" stroke-width="8" transform="rotate(-4 223 239)" />',
+                f'  <path d="M162 238 L284 234" stroke="{RED}" stroke-width="11" />',
+                # red wax seal + ribbons
+                f'  <path d="M318 346 L300 404 M346 346 L364 404" stroke="{RED}" stroke-width="12" />',
+                f'  <circle cx="332" cy="332" r="36" fill="{RED}" stroke="{INK}" stroke-width="9" />',
+                f'  <circle cx="332" cy="332" r="18" fill="#F28574" stroke="{INK}" stroke-width="5" />',
+            ])
+        ),
+    ),
+    (
+        "prop_handcuffs",
+        "prop",
+        "Vintage steel police handcuffs linked by short chain (floating, no ground shadow).",
+        ["handcuffs", "arrest", "police", "prison", "alcatraz", "crime"],
+        _svg(
+            "\n".join([
+                # connecting chain links in center
+                f'  <ellipse cx="256" cy="242" rx="34" ry="16" fill="none" stroke="{INK}" stroke-width="11" />',
+                f'  <ellipse cx="222" cy="242" rx="18" ry="12" fill="none" stroke="#8C97A4" stroke-width="8" />',
+                f'  <ellipse cx="290" cy="242" rx="18" ry="12" fill="none" stroke="#8C97A4" stroke-width="8" />',
+                # left cuff ring
+                f'  <circle cx="154" cy="276" r="76" fill="none" stroke="{INK}" stroke-width="26" />',
+                f'  <circle cx="154" cy="276" r="76" fill="none" stroke="#B6C0CC" stroke-width="12" />',
+                f'  <rect x="174" y="210" width="38" height="32" rx="8" fill="#8C97A4" stroke="{INK}" stroke-width="8" />',
+                f'  <circle cx="193" cy="226" r="5" fill="{INK}" stroke="none" />',
+                # right cuff ring
+                f'  <circle cx="358" cy="276" r="76" fill="none" stroke="{INK}" stroke-width="26" />',
+                f'  <circle cx="358" cy="276" r="76" fill="none" stroke="#B6C0CC" stroke-width="12" />',
+                f'  <rect x="300" y="210" width="38" height="32" rx="8" fill="#8C97A4" stroke="{INK}" stroke-width="8" />',
+                f'  <circle cx="319" cy="226" r="5" fill="{INK}" stroke="none" />',
+            ])
+        ),
+    ),
 ])
 
 

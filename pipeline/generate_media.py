@@ -4,9 +4,12 @@ import argparse
 import base64
 import json
 import os
+import subprocess
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+from PIL import Image
 
 from models import StoryboardFile
 from scan_assets import scan_visual_assets
@@ -84,6 +87,62 @@ def _generate_local_comfyui(prompt: str, out_path: Path) -> None:
     )
 
 
+def _generate_local_mflux(
+    prompt: str,
+    out_path: Path,
+    *,
+    seed: int | None = None,
+    upscale_1080p: bool = True,
+) -> None:
+    mflux_bin_raw = os.environ.get(
+        "MFLUX_BIN",
+        str(ROOT / ".venv_mflux" / "bin" / "mflux-generate-z-image-turbo"),
+    )
+    mflux_bin = Path(mflux_bin_raw)
+    if not mflux_bin.is_absolute():
+        mflux_bin = ROOT / mflux_bin
+    if not mflux_bin.exists():
+        raise RuntimeError(
+            f"local_mflux binary not found at {mflux_bin}. "
+            "Install mflux into .venv_mflux or set MFLUX_BIN in .env."
+        )
+
+    model = os.environ.get("MFLUX_MODEL", "filipstrand/Z-Image-Turbo-mflux-4bit")
+    width = os.environ.get("MFLUX_WIDTH", "1280")
+    height = os.environ.get("MFLUX_HEIGHT", "720")
+    steps = os.environ.get("MFLUX_STEPS", "9")
+    low_ram = os.environ.get("MFLUX_LOW_RAM", "1").strip().lower() not in {"0", "false", "no"}
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        str(mflux_bin),
+        "--model",
+        model,
+        "--prompt",
+        prompt,
+        "--width",
+        str(width),
+        "--height",
+        str(height),
+        "--steps",
+        str(steps),
+        "--output",
+        str(out_path),
+    ]
+    if low_ram:
+        cmd.append("--low-ram")
+    if seed is not None:
+        cmd.extend(["--seed", str(seed)])
+
+    subprocess.run(cmd, check=True)
+    if upscale_1080p and out_path.exists():
+        with Image.open(out_path) as im:
+            if im.size != (1920, 1080):
+                im.convert("RGB").resize((1920, 1080), Image.Resampling.LANCZOS).save(
+                    out_path, format="PNG", optimize=True
+                )
+
+
 def resolve_missing_media(project_id: str, backend: str | None = None) -> dict[str, Any]:
     _load_dotenv(ROOT / ".env")
     active_backend = backend or os.environ.get("IMAGE_BACKEND", "dry_run")
@@ -101,18 +160,24 @@ def resolve_missing_media(project_id: str, backend: str | None = None) -> dict[s
         }
 
     missing: list[tuple[str, str, Path]] = []
+    seen_missing: set[str] = set()
+    style_prefix = (sb.art_direction or "Cinematic documentary background illustration").strip().rstrip(".")
     for sc in sb.scenes:
         if sc.background.kind == "image" and sc.background.asset_id:
-            if sc.background.asset_id not in existing_ids:
-                missing.append((
-                    sc.background.asset_id,
-                    f"Warm editorial gouache and vintage ink historical illustration for {sc.title or sc.id}, 16:9, no text.",
-                    BG_DIR / f"{sc.background.asset_id}.png",
-                ))
+            aid = sc.background.asset_id
+            if aid not in existing_ids and aid not in seen_missing:
+                seen_missing.add(aid)
+                bg_prompt = (
+                    sc.background.generate_prompt
+                    or f"{style_prefix}, depicting {sc.title or sc.id}, 16:9 widescreen composition, no text, no watermark."
+                )
+                missing.append((aid, bg_prompt, BG_DIR / f"{aid}.png"))
         for el in sc.elements:
             if el.generate_prompt and (not el.asset_id or el.asset_id not in existing_ids):
                 aid = el.asset_id or f"gen_{sc.id}_{el.id}"
-                missing.append((aid, el.generate_prompt, PROP_DIR / f"{aid}.png"))
+                if aid not in seen_missing:
+                    seen_missing.add(aid)
+                    missing.append((aid, el.generate_prompt, PROP_DIR / f"{aid}.png"))
 
     generated: list[str] = []
     for aid, prompt, out_path in missing:
@@ -125,6 +190,8 @@ def resolve_missing_media(project_id: str, backend: str | None = None) -> dict[s
             _generate_gemini(prompt, out_path)
         elif active_backend == "local_comfyui":
             _generate_local_comfyui(prompt, out_path)
+        elif active_backend == "local_mflux":
+            _generate_local_mflux(prompt, out_path)
         else:
             raise ValueError(f"Unsupported IMAGE_BACKEND: {active_backend}")
         generated.append(aid)
@@ -136,15 +203,37 @@ def resolve_missing_media(project_id: str, backend: str | None = None) -> dict[s
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Pluggable media generator for missing storyboard assets.")
-    parser.add_argument("--project", required=True, help="Project ID under projects/")
+    parser = argparse.ArgumentParser(description="Pluggable media generator for storyboard or standalone assets.")
+    parser.add_argument("--project", default=None, help="Project ID under projects/")
+    parser.add_argument("--prompt", default=None, help="Standalone prompt for single-image generation")
+    parser.add_argument("--out", default=None, help="Output file path when using --prompt")
+    parser.add_argument("--seed", type=int, default=None, help="Optional RNG seed (for local_mflux)")
     parser.add_argument(
         "--backend",
-        choices=["dry_run", "openai_compat", "gemini", "local_comfyui"],
+        choices=["dry_run", "openai_compat", "gemini", "local_comfyui", "local_mflux"],
         default=None,
         help="Override IMAGE_BACKEND from .env.",
     )
     args = parser.parse_args()
+    _load_dotenv(ROOT / ".env")
+    if args.prompt and args.out:
+        backend = args.backend or os.environ.get("IMAGE_BACKEND", "local_mflux")
+        out_path = Path(args.out)
+        if not out_path.is_absolute():
+            out_path = ROOT / out_path
+        if backend == "local_mflux":
+            _generate_local_mflux(args.prompt, out_path, seed=args.seed)
+        elif backend == "openai_compat":
+            _generate_openai_compat(args.prompt, out_path)
+        elif backend == "gemini":
+            _generate_gemini(args.prompt, out_path)
+        else:
+            raise ValueError(f"Standalone --prompt unsupported for backend: {backend}")
+        scan_visual_assets()
+        print(json.dumps({"backend": backend, "output": str(out_path)}, indent=2, ensure_ascii=False))
+        return
+    if not args.project:
+        parser.error("Provide either --project <id> or both --prompt and --out.")
     result = resolve_missing_media(args.project, args.backend)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 

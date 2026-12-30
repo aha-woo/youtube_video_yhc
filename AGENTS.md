@@ -30,7 +30,7 @@ Single-command orchestrator: `python pipeline/run_pipeline.py --project <video_i
   - `scan_assets.py` — Scans `assets/svg/`, `assets/backgrounds/`, `assets/clips/`, `assets/sfx/`, `assets/bgm/` into `assets/catalog/*.json` without overwriting curated entries.
   - `fetch_pd_backgrounds.py` — Downloads public-domain Wikimedia Commons paintings (`1920x1080` warm parchment grade).
   - `create_demo_clip.py` — Generates animated 1080p MP4 B-roll clips from static illustrations.
-  - `generate_media.py` — Pluggable image backend adapter (`IMAGE_BACKEND=dry_run|openai_compat|gemini|local_comfyui`, configured via local `.env`, template in `.env.example`).
+  - `generate_media.py` — Pluggable image backend adapter (`IMAGE_BACKEND=dry_run|local_mflux|openai_compat|gemini|local_comfyui`, configured via local `.env`, template in `.env.example`). Verified local Apple Silicon `local_mflux` (`filipstrand/Z-Image-Turbo-mflux-4bit` in isolated `.venv_mflux/`, `--low-ram`, ~4.15 GB MLX / ~5.14 GB total RAM, 0 swaps, ~53s per 1280×720 editorial painting, auto-upscaled to 1920×1080).
 - `remotion-studio/src/`
   - `types.ts`, `theme.ts`, `Root.tsx` (registers `StickFigureVideo`, `Thumbnail`, `LayoutShowcase`).
   - `components/`: `PaperCanvas`, `LineBoilFilter`, `BackgroundLayer`, `TransitionWrapper`, `CameraRig`, `AnimatedAsset`, `KineticText`, `WordSubtitles`.
@@ -70,8 +70,16 @@ Single-command orchestrator: `python pipeline/run_pipeline.py --project <video_i
 12. **Visual variety floor for 8-min videos** — prepare **18–25 distinct backgrounds / archival photos / period plates** per 8-minute episode (never reuse any single background more than 2x); vary character framing with `scale` (`0.7` wide to `1.4` close-up), `y_offset`, and theme `accessory` hats (`acc_*`) so viewers never feel stick-figure fatigue.
 13. **Long-form pacing & external subtitles** — use relaxed documentary speech speed (`ELEVENLABS_SPEED=0.96`, generous `400–600ms` pauses after jokes/twists); keep widescreen YouTube renders free of hardcoded subtitles by default (`showSubtitles: false`) and deliver separate `.srt` files (`subtitles_en.srt`, plus optional translated `.srt` tracks) for YouTube Studio multi-language CC upload.
 14. **Built-in Nano Banana concurrency & quota** — invoke `image-generator` **serially (1 at a time)**, never 5+ in parallel (burst HTTP 429). Rolling quota is ~3 images per ~5h window; pair 2–3 Nano Banana hero illustrations with bulk Wikimedia Commons PD archival photos/paintings (or local `mflux` / API image gen) to easily hit 18–25 unique visuals.
-15. **Per-beat TTS caching** — `generate_voice.py` caches ElevenLabs beats under `projects/<id>/.tts_cache/` (gitignored) by content+voice+model+speed hash so single-beat tweaks never re-bill unchanged lines.
+15. **Per-beat TTS caching** — `generate_voice.py` caches ElevenLabs and Edge-TTS beats under `projects/<id>/.tts_cache/` (gitignored) by content+voice+model+speed hash so single-beat tweaks never re-bill or re-fetch unchanged lines.
 16. **Gate 4 keyframe QA before full render** — ALWAYS render `thumbnail.png` + 6–8 representative keyframes first and inspect them before starting the full 8-minute render.
+17. **High-CTR YouTube Thumbnail Rules (`VideoThumbnail.tsx` + `storyboard.json`)** — Design for 0.5-second mobile feed legibility and curiosity gap:
+    - *Show the object, write the conflict*: never repeat what the background photo already depicts (e.g. if the Eiffel Tower is visible, write `HE SOLD IT / TWICE?!`, not `SOLD THE / EIFFEL TOWER`).
+    - *No dry date/place labels*: replace textbook eyebrows (`1925 PARIS`) with escalation/curiosity triggers (`NOT ONCE...`, `HE OWNED $0`, `100% REAL`); keep `title_line2` short (`<= 7` chars) so `VideoThumbnail.tsx` scales it to `158px`, and put a crisp twist in the high-contrast yellow/black `tag` (`48px`, e.g. `FOR SCRAP!`).
+    - *Title + thumbnail complementarity*: thumbnail triggers emotional shock; YouTube title supplies searchable context (avoid verbatim duplication).
+    - *Non-redundant visual storytelling*: pair the archival hero background with a contrasting story prop (`prop_money_suitcase`, etc., not a duplicate icon of the background) and optional `left_accessory` (`acc_*`) inside the unified sticker cutout.
+18. **Traffic & Retention Script Architecture (15s Hook + Open Loops)**:
+    - *0–15s Hook*: validate the thumbnail promise within 5 seconds and drop straight into the sharpest contradiction, absurd consequence, or curiosity question — never open with chronological biography (`"Born in..."` starts in Act 1). Vary hook structures across episodes (disbelief question, absurd number contrast, ironic twist, cold-open cliffhanger) so openings stay fresh.
+    - *Mid-roll re-hooks (every 60–90s)*: close each act/beat cluster with an unanswered escalation question or twist right before chapter cards to protect Average View Duration (AVD); keep every act escalating stakes rather than listing flat encyclopedia facts.
 
 ## 6. User Collaboration Preferences
 - **5-Gate Long-Form Episode Flow** (stop for user confirmation at each gate):

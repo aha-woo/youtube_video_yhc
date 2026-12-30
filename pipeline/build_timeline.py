@@ -428,6 +428,10 @@ def compile_from_storyboard(project_dir: Path) -> TimelineFile:
             raise ValueError(f"Unknown thumbnail right_asset '{th.right_asset}'.")
         th.left_asset_path = visual[th.left_asset]["file"]
         th.right_asset_path = visual[th.right_asset]["file"]
+        if th.left_accessory:
+            if th.left_accessory not in visual:
+                raise ValueError(f"Unknown thumbnail left_accessory '{th.left_accessory}'.")
+            th.left_accessory_path = visual[th.left_accessory]["file"]
         if th.background_file:
             if th.background_file not in visual:
                 raise ValueError(f"Unknown thumbnail background_file '{th.background_file}'.")

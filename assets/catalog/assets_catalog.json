@@ -221,6 +221,346 @@
       "source": "wikimedia-pd: File:Bruni Liljefors - Fox and scent hounds 1928.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Bruni_Liljefors_-_Fox_and_scent_hounds_1928.jpg/1920px-Bruni_Liljefors_-_Fox_and_scent_hounds_1928.jpg)"
     },
     {
+      "id": "bg_1925_al_capone_archival",
+      "category": "background",
+      "desc": "Archival historical image: File:AlCaponemugshotCPD.jpg",
+      "tags": [
+        "capone",
+        "chicago",
+        "mob",
+        "mugshot",
+        "1930s"
+      ],
+      "file": "assets/backgrounds/bg_1925_al_capone_archival.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:AlCaponemugshotCPD.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/AlCaponemugshotCPD.jpg/1920px-AlCaponemugshotCPD.jpg)"
+    },
+    {
+      "id": "bg_1925_alcatraz_island",
+      "category": "background",
+      "desc": "Archival historical image: File:Alcatraz recreation yard, NW view.jpg",
+      "tags": [
+        "alcatraz",
+        "prison",
+        "san_francisco",
+        "island",
+        "historic"
+      ],
+      "file": "assets/backgrounds/bg_1925_alcatraz_island.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Alcatraz recreation yard, NW view.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Alcatraz_recreation_yard%2C_NW_view.jpg/1920px-Alcatraz_recreation_yard%2C_NW_view.jpg)"
+    },
+    {
+      "id": "bg_1925_chicago_skyline",
+      "category": "background",
+      "desc": "Archival historical image: File:The Street Called Straight (1920) - Barbee's Loop Theater, Chicago.jpg",
+      "tags": [
+        "chicago",
+        "1920s",
+        "street",
+        "prohibition",
+        "america"
+      ],
+      "file": "assets/backgrounds/bg_1925_chicago_skyline.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:The Street Called Straight (1920) - Barbee's Loop Theater, Chicago.jpg (https://upload.wikimedia.org/wikipedia/commons/9/93/The_Street_Called_Straight_%281920%29_-_Barbee%27s_Loop_Theater%2C_Chicago.jpg)"
+    },
+    {
+      "id": "bg_1925_eiffel_ironwork",
+      "category": "background",
+      "desc": "Archival historical image: File:Paris, Eiffelturm -- 2014 -- 1257.jpg",
+      "tags": [
+        "eiffel",
+        "iron",
+        "steel",
+        "construction",
+        "paris"
+      ],
+      "file": "assets/backgrounds/bg_1925_eiffel_ironwork.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Paris, Eiffelturm -- 2014 -- 1257.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Paris%2C_Eiffelturm_--_2014_--_1257.jpg/1920px-Paris%2C_Eiffelturm_--_2014_--_1257.jpg)"
+    },
+    {
+      "id": "bg_1925_eiffel_tower_wide",
+      "category": "background",
+      "desc": "Archival historical image: File:Paris — Les Jardins de la Tour Eiffel. Au dernier plan, le Trocadéro.jpg",
+      "tags": [
+        "1925",
+        "eiffel",
+        "paris",
+        "tower",
+        "vintage"
+      ],
+      "file": "assets/backgrounds/bg_1925_eiffel_tower_wide.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Paris — Les Jardins de la Tour Eiffel. Au dernier plan, le Trocadéro.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Paris_%E2%80%94_Les_Jardins_de_la_Tour_Eiffel._Au_dernier_plan%2C_le_Trocad%C3%A9ro.jpg/1920px-Paris_%E2%80%94_Les_Jardins_de_la_Tour_Eiffel._Au_dernier_plan%2C_le_Trocad%C3%A9ro.jpg)"
+    },
+    {
+      "id": "bg_1925_french_francs",
+      "category": "background",
+      "desc": "Archival historical image: File:100 Francs - Banque de l'Indo-Chine (1920) French Somaliland 01.jpg",
+      "tags": [
+        "francs",
+        "banknotes",
+        "money",
+        "paris",
+        "1920s"
+      ],
+      "file": "assets/backgrounds/bg_1925_french_francs.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:100 Francs - Banque de l'Indo-Chine (1920) French Somaliland 01.jpg (https://upload.wikimedia.org/wikipedia/commons/6/66/100_Francs_-_Banque_de_l%27Indo-Chine_%281920%29_French_Somaliland_01.jpg)"
+    },
+    {
+      "id": "bg_1925_hotel_crillon",
+      "category": "background",
+      "desc": "Archival historical image: File:Place de la Concorde, 8ème arrondissement, Paris, PH11329.jpg",
+      "tags": [
+        "paris",
+        "hotel",
+        "crillon",
+        "concorde",
+        "luxury"
+      ],
+      "file": "assets/backgrounds/bg_1925_hotel_crillon.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Place de la Concorde, 8ème arrondissement, Paris, PH11329.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Place_de_la_Concorde%2C_8%C3%A8me_arrondissement%2C_Paris%2C_PH11329.jpg/1920px-Place_de_la_Concorde%2C_8%C3%A8me_arrondissement%2C_Paris%2C_PH11329.jpg)"
+    },
+    {
+      "id": "bg_1925_ny_harbor_ship",
+      "category": "background",
+      "desc": "Archival historical image: File:Curb brokers in Wall Street, New York City LCCN92519195.jpg",
+      "tags": [
+        "new_york",
+        "harbor",
+        "1920s",
+        "america",
+        "skyline"
+      ],
+      "file": "assets/backgrounds/bg_1925_ny_harbor_ship.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Curb brokers in Wall Street, New York City LCCN92519195.jpg (https://upload.wikimedia.org/wikipedia/commons/b/bd/Curb_brokers_in_Wall_Street%2C_New_York_City_LCCN92519195.jpg)"
+    },
+    {
+      "id": "bg_1925_orient_express_train",
+      "category": "background",
+      "desc": "Archival historical image: File:Gaston Lavy - Un de la territoriale (part I) OR 4027 009 2 (locomotive).jpg",
+      "tags": [
+        "train",
+        "paris",
+        "steam",
+        "station",
+        "1920s"
+      ],
+      "file": "assets/backgrounds/bg_1925_orient_express_train.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Gaston Lavy - Un de la territoriale (part I) OR 4027 009 2 (locomotive).jpg (https://upload.wikimedia.org/wikipedia/commons/6/65/Gaston_Lavy_-_Un_de_la_territoriale_%28part_I%29_OR_4027_009_2_%28locomotive%29.jpg)"
+    },
+    {
+      "id": "bg_1925_paris_hotel_salon",
+      "category": "background",
+      "desc": "Archival historical image: File:Palais Garnier foyer, Paris.jpg",
+      "tags": [
+        "hotel",
+        "salon",
+        "luxury",
+        "interior",
+        "paris"
+      ],
+      "file": "assets/backgrounds/bg_1925_paris_hotel_salon.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Palais Garnier foyer, Paris.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Palais_Garnier_foyer%2C_Paris.jpg/1920px-Palais_Garnier_foyer%2C_Paris.jpg)"
+    },
+    {
+      "id": "bg_1925_paris_limousine",
+      "category": "background",
+      "desc": "Archival historical image: File:Rolls Royce Silver Ghost 1907.jpg",
+      "tags": [
+        "1920s",
+        "limousine",
+        "vintage",
+        "automobile",
+        "paris"
+      ],
+      "file": "assets/backgrounds/bg_1925_paris_limousine.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Rolls Royce Silver Ghost 1907.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Rolls_Royce_Silver_Ghost_1907.jpg/1920px-Rolls_Royce_Silver_Ghost_1907.jpg)"
+    },
+    {
+      "id": "bg_1925_paris_newspaper",
+      "category": "background",
+      "desc": "Archival historical image: File:25-1-12, kiosques à journaux (à Paris, devant un bar américain) - btv1b6920242f.jpg",
+      "tags": [
+        "paris",
+        "cafe",
+        "kiosk",
+        "1920s",
+        "newspaper"
+      ],
+      "file": "assets/backgrounds/bg_1925_paris_newspaper.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:25-1-12, kiosques à journaux (à Paris, devant un bar américain) - btv1b6920242f.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/25-1-12%2C_kiosques_%C3%A0_journaux_%28%C3%A0_Paris%2C_devant_un_bar_am%C3%A9ricain%29_-_btv1b6920242f.jpg/1920px-25-1-12%2C_kiosques_%C3%A0_journaux_%28%C3%A0_Paris%2C_devant_un_bar_am%C3%A9ricain%29_-_btv1b6920242f.jpg)"
+    },
+    {
+      "id": "bg_1925_paris_police",
+      "category": "background",
+      "desc": "Archival historical image: File:Paris, 20-11-20, agent (de police) en side-car - btv1b53052397f.jpg",
+      "tags": [
+        "police",
+        "paris",
+        "gendarme",
+        "arrest",
+        "1920s"
+      ],
+      "file": "assets/backgrounds/bg_1925_paris_police.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Paris, 20-11-20, agent (de police) en side-car - btv1b53052397f.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Paris%2C_20-11-20%2C_agent_%28de_police%29_en_side-car_-_btv1b53052397f.jpg/1920px-Paris%2C_20-11-20%2C_agent_%28de_police%29_en_side-car_-_btv1b53052397f.jpg)"
+    },
+    {
+      "id": "bg_1925_paris_street",
+      "category": "background",
+      "desc": "Archival historical image: File:Champs-Élysées in Parijs Paris - Avenue des Champs Elysées (titel op object), RP-F-F16563.jpg",
+      "tags": [
+        "1925",
+        "paris",
+        "street",
+        "boulevard",
+        "vintage"
+      ],
+      "file": "assets/backgrounds/bg_1925_paris_street.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Champs-Élysées in Parijs Paris - Avenue des Champs Elysées (titel op object), RP-F-F16563.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Champs-%C3%89lys%C3%A9es_in_Parijs_Paris_-_Avenue_des_Champs_Elys%C3%A9es_%28titel_op_object%29%2C_RP-F-F16563.jpg/1920px-Champs-%C3%89lys%C3%A9es_in_Parijs_Paris_-_Avenue_des_Champs_Elys%C3%A9es_%28titel_op_object%29%2C_RP-F-F16563.jpg)"
+    },
+    {
+      "id": "bg_1925_scrap_ironworks",
+      "category": "background",
+      "desc": "Archival historical image: File:M020F031 Neue Hütte (Schmalkalden).jpg",
+      "tags": [
+        "steel",
+        "foundry",
+        "scrap",
+        "industry",
+        "1920s"
+      ],
+      "file": "assets/backgrounds/bg_1925_scrap_ironworks.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:M020F031 Neue Hütte (Schmalkalden).jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/M020F031_Neue_H%C3%BCtte_%28Schmalkalden%29.jpg/1920px-M020F031_Neue_H%C3%BCtte_%28Schmalkalden%29.jpg)"
+    },
+    {
+      "id": "bg_1925_seine_bridge",
+      "category": "background",
+      "desc": "Archival historical image: File:Perspective sur la Seine, vue prise du pont de l'Alma.jpg",
+      "tags": [
+        "seine",
+        "paris",
+        "bridge",
+        "river",
+        "vintage"
+      ],
+      "file": "assets/backgrounds/bg_1925_seine_bridge.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Perspective sur la Seine, vue prise du pont de l'Alma.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Perspective_sur_la_Seine%2C_vue_prise_du_pont_de_l%27Alma.jpg/1920px-Perspective_sur_la_Seine%2C_vue_prise_du_pont_de_l%27Alma.jpg)"
+    },
+    {
+      "id": "bg_1925_transatlantic_liner",
+      "category": "background",
+      "desc": "Archival historical image: File:RMS Aquitania with Mauretania and Olympic in Southampton.jpg",
+      "tags": [
+        "ocean",
+        "liner",
+        "ship",
+        "1920s",
+        "vintage"
+      ],
+      "file": "assets/backgrounds/bg_1925_transatlantic_liner.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:RMS Aquitania with Mauretania and Olympic in Southampton.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/RMS_Aquitania_with_Mauretania_and_Olympic_in_Southampton.jpg/1920px-RMS_Aquitania_with_Mauretania_and_Olympic_in_Southampton.jpg)"
+    },
+    {
+      "id": "bg_1925_us_treasury",
+      "category": "background",
+      "desc": "Archival historical image: File:Treasury Buildings-extracted.jpg",
+      "tags": [
+        "treasury",
+        "washington",
+        "secret_service",
+        "counterfeit",
+        "1930s"
+      ],
+      "file": "assets/backgrounds/bg_1925_us_treasury.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Treasury Buildings-extracted.jpg (https://upload.wikimedia.org/wikipedia/commons/4/4f/Treasury_Buildings-extracted.jpg)"
+    },
+    {
+      "id": "bg_1925_victor_lustig_mugshot",
+      "category": "background",
+      "desc": "Archival historical image: File:Victor Lustig Mugshot.jpeg",
+      "tags": [
+        "lustig",
+        "portrait",
+        "mugshot",
+        "1935",
+        "conman"
+      ],
+      "file": "assets/backgrounds/bg_1925_victor_lustig_mugshot.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Victor Lustig Mugshot.jpeg (https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Victor_Lustig_Mugshot.jpeg/1920px-Victor_Lustig_Mugshot.jpeg)"
+    },
+    {
+      "id": "bg_1925_vienna_street",
+      "category": "background",
+      "desc": "Archival historical image: File:Exterior of Vienna State Opera House, 2006 (02).jpg",
+      "tags": [
+        "vienna",
+        "austria",
+        "ringstrasse",
+        "1920s",
+        "escape"
+      ],
+      "file": "assets/backgrounds/bg_1925_vienna_street.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia: File:Exterior of Vienna State Opera House, 2006 (02).jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Exterior_of_Vienna_State_Opera_House%2C_2006_%2802%29.jpg/1920px-Exterior_of_Vienna_State_Opera_House%2C_2006_%2802%29.jpg)"
+    },
+    {
       "id": "bg_bunny_stampede",
       "category": "background",
       "desc": "Elihu Vedder (1878) - The Young Marsyas Charming the Hares (Public Domain, Wikimedia Commons).",
@@ -478,6 +818,22 @@
       "source": "generated_or_added"
     },
     {
+      "id": "clip_1925_eiffel_tower_zoom",
+      "category": "clip",
+      "desc": "clip 1925 eiffel tower zoom",
+      "tags": [
+        "1925",
+        "eiffel",
+        "tower",
+        "zoom"
+      ],
+      "file": "assets/clips/clip_1925_eiffel_tower_zoom.mp4",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": 4500,
+      "source": "generated_or_added"
+    },
+    {
       "id": "clip_bunny_charge",
       "category": "clip",
       "desc": "clip bunny charge",
@@ -558,6 +914,23 @@
       "source": "library_builtin"
     },
     {
+      "id": "prop_eiffel_tower",
+      "category": "prop",
+      "desc": "Iconic hand-drawn Eiffel Tower with warm iron lattice and base arch (floating, no ground shadow).",
+      "tags": [
+        "eiffel",
+        "tower",
+        "paris",
+        "france",
+        "landmark",
+        "steel"
+      ],
+      "file": "assets/svg/props/prop_eiffel_tower.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
       "id": "prop_emu",
       "category": "prop",
       "desc": "Humorous hand-drawn giant emu bird sprinting with wild eyes and fluffy feathers.",
@@ -586,6 +959,23 @@
         "award"
       ],
       "file": "assets/svg/props/prop_gold_medal.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_handcuffs",
+      "category": "prop",
+      "desc": "Vintage steel police handcuffs linked by short chain (floating, no ground shadow).",
+      "tags": [
+        "handcuffs",
+        "arrest",
+        "police",
+        "prison",
+        "alcatraz",
+        "crime"
+      ],
+      "file": "assets/svg/props/prop_handcuffs.svg",
       "view_box": "0 0 512 512",
       "baseline_y": null,
       "source": "library_builtin"
@@ -622,6 +1012,40 @@
       "source": "library_builtin"
     },
     {
+      "id": "prop_money_box",
+      "category": "prop",
+      "desc": "Mysterious mahogany Rumanian Money Box contraption with brass cranks and protruding bill (floating, no ground shadow).",
+      "tags": [
+        "box",
+        "money",
+        "machine",
+        "scam",
+        "lustig",
+        "vintage"
+      ],
+      "file": "assets/svg/props/prop_money_box.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_money_suitcase",
+      "category": "prop",
+      "desc": "Vintage brown leather briefcase bursting open with green banknote stacks (floating, no ground shadow).",
+      "tags": [
+        "money",
+        "suitcase",
+        "cash",
+        "bribe",
+        "scam",
+        "finance"
+      ],
+      "file": "assets/svg/props/prop_money_suitcase.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
       "id": "prop_poison_bottle",
       "category": "prop",
       "desc": "Vintage green glass apothecary bottle with skull-and-crossbones poison label and cork stopper (floating, no ground shadow).",
@@ -634,6 +1058,23 @@
         "history"
       ],
       "file": "assets/svg/props/prop_poison_bottle.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_secret_folder",
+      "category": "prop",
+      "desc": "Confidential manila government dossier folder with red wax seal (floating, no ground shadow).",
+      "tags": [
+        "secret",
+        "dossier",
+        "folder",
+        "government",
+        "forged",
+        "document"
+      ],
+      "file": "assets/svg/props/prop_secret_folder.svg",
       "view_box": "0 0 512 512",
       "baseline_y": null,
       "source": "library_builtin"

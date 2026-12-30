@@ -3,6 +3,7 @@ remotion-studio/node_modules/
 remotion-studio/public/
 pipeline/__pycache__/
 .venv/
+.venv_mflux/
 .env
 projects/*/.tts_cache/
 outputs/*/raw_video.mp4
