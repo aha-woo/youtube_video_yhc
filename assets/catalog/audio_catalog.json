@@ -6,90 +6,236 @@
       "kind": "bgm",
       "mood": "baroque",
       "tags": [
-        "loop",
+        "recorded",
+        "baroque",
         "harpsichord",
         "europe",
         "1800s"
       ],
-      "duration_ms": 24000,
+      "duration_ms": 55000,
       "file": "assets/bgm/baroque_harpsichord_01.wav",
-      "license": "original-synthesized-cc0",
-      "desc": "Lively baroque harpsichord and pizzicato loop for royal history."
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Harlequin (CC BY 4.0). Lively harpsichord & period strings for historical storytelling."
     },
     {
       "id": "curious_pizzicato_01",
       "kind": "bgm",
       "mood": "curious",
       "tags": [
-        "loop",
+        "recorded",
         "pizzicato",
+        "curious",
         "explainer",
         "history"
       ],
-      "duration_ms": 24000,
+      "duration_ms": 55000,
       "file": "assets/bgm/curious_pizzicato_01.wav",
-      "license": "original-synthesized-cc0",
-      "desc": "Upbeat curious plucked loop for hooks and setup."
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Investigations (CC BY 4.0). Playful acoustic bass & marimba for curious setups."
     },
     {
       "id": "epic_tension_01",
       "kind": "bgm",
       "mood": "epic",
       "tags": [
-        "loop",
+        "recorded",
         "epic",
+        "orchestra",
         "empire",
         "intro"
       ],
-      "duration_ms": 20000,
+      "duration_ms": 55000,
       "file": "assets/bgm/epic_tension_01.wav",
-      "license": "original-synthesized-cc0",
-      "desc": "Stately low strings and timpani pulse for dramatic openings."
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Volatile Reaction (CC BY 4.0). Full cinematic orchestral percussion & strings."
     },
     {
       "id": "intense_march_01",
       "kind": "bgm",
       "mood": "intense",
       "tags": [
-        "loop",
+        "recorded",
+        "intense",
         "tension",
-        "march",
-        "battle"
+        "drama",
+        "conflict"
       ],
-      "duration_ms": 22500,
+      "duration_ms": 55000,
       "file": "assets/bgm/intense_march_01.wav",
-      "license": "original-synthesized-cc0",
-      "desc": "Driving low-end marching pulse for conflict and stakes."
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - The Descent (CC BY 4.0). Driving cinematic tension strings & low percussion."
+    },
+    {
+      "id": "jazz_noir_01",
+      "kind": "bgm",
+      "mood": "jazz_noir",
+      "tags": [
+        "recorded",
+        "jazz",
+        "noir",
+        "piano",
+        "1920s",
+        "finance"
+      ],
+      "duration_ms": 55000,
+      "file": "assets/bgm/jazz_noir_01.wav",
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Lobby Time (CC BY 4.0). Smooth acoustic jazz piano, upright bass & brushed drums."
+    },
+    {
+      "id": "mystery_detective_01",
+      "kind": "bgm",
+      "mood": "mystery",
+      "tags": [
+        "recorded",
+        "mystery",
+        "pizzicato",
+        "intrigue",
+        "dossier"
+      ],
+      "duration_ms": 55000,
+      "file": "assets/bgm/mystery_detective_01.wav",
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Sneaky Snitch (CC BY 4.0). Crisp pizzicato strings & xylophone for intrigue and dossiers."
     },
     {
       "id": "relief_warm_01",
       "kind": "bgm",
       "mood": "relief",
       "tags": [
-        "loop",
+        "recorded",
         "warm",
+        "ukulele",
         "outro",
         "resolve"
       ],
-      "duration_ms": 20870,
+      "duration_ms": 55000,
       "file": "assets/bgm/relief_warm_01.wav",
-      "license": "original-synthesized-cc0",
-      "desc": "Warm electric-piano chord progression for payoffs and outros."
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Carefree (CC BY 4.0). Warm acoustic guitar/ukulele & glockenspiel for uplifting outros."
     },
     {
       "id": "sarcastic_quirky_01",
       "kind": "bgm",
       "mood": "sarcastic",
       "tags": [
-        "loop",
+        "recorded",
         "quirky",
         "comedy",
-        "irony"
+        "irony",
+        "sarcastic"
       ],
-      "duration_ms": 25714,
+      "duration_ms": 55000,
       "file": "assets/bgm/sarcastic_quirky_01.wav",
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Scheming Weasel (CC BY 4.0). Classic cheeky acoustic comedy cue for absurd twists."
+    },
+    {
+      "id": "somber_strings_01",
+      "kind": "bgm",
+      "mood": "somber",
+      "tags": [
+        "recorded",
+        "somber",
+        "strings",
+        "piano",
+        "tragedy"
+      ],
+      "duration_ms": 55000,
+      "file": "assets/bgm/somber_strings_01.wav",
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Heartbreaking (CC BY 4.0). Warm expressive acoustic piano & strings for serious beats."
+    },
+    {
+      "id": "triumph_brass_01",
+      "kind": "bgm",
+      "mood": "triumph",
+      "tags": [
+        "recorded",
+        "triumph",
+        "brass",
+        "victory",
+        "discovery"
+      ],
+      "duration_ms": 55000,
+      "file": "assets/bgm/triumph_brass_01.wav",
+      "license": "CC-BY-4.0 (Kevin MacLeod / incompetech.com)",
+      "desc": "Kevin MacLeod - Fanfare for Space (CC BY 4.0). Bright heroic brass & strings for breakthroughs and wins."
+    },
+    {
+      "id": "camera_shutter",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "photo",
+        "flash",
+        "archive",
+        "newspaper"
+      ],
+      "duration_ms": 280,
+      "file": "assets/sfx/camera_shutter.wav",
       "license": "original-synthesized-cc0",
-      "desc": "Cheeky syncopated bounce for ironic twists."
+      "desc": "Vintage mechanical camera shutter click and flash."
+    },
+    {
+      "id": "cannon_boom",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "battle",
+        "war",
+        "explosion",
+        "history"
+      ],
+      "duration_ms": 820,
+      "file": "assets/sfx/cannon_boom.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Muffled historical cannon boom with deep rumble."
+    },
+    {
+      "id": "cash_register",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "money",
+        "economy",
+        "finance",
+        "stat"
+      ],
+      "duration_ms": 580,
+      "file": "assets/sfx/cash_register.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Mechanical drawer click with dual cha-ching coin bell."
+    },
+    {
+      "id": "chime_reveal",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "quote",
+        "insight",
+        "magic",
+        "reveal"
+      ],
+      "duration_ms": 760,
+      "file": "assets/sfx/chime_reveal.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Warm rising harp/celesta arpeggio for quotes and reveals."
+    },
+    {
+      "id": "clock_tick",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "time",
+        "timeline",
+        "countdown",
+        "suspense"
+      ],
+      "duration_ms": 520,
+      "file": "assets/sfx/clock_tick.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Antique pocket-watch tick-tock double beat."
     },
     {
       "id": "ding",
@@ -128,7 +274,7 @@
         "fail",
         "comedy"
       ],
-      "duration_ms": 320,
+      "duration_ms": 380,
       "file": "assets/sfx/error.wav",
       "license": "original-synthesized-cc0",
       "desc": "Comical two-note descending buzz for wrong twists."
@@ -156,10 +302,25 @@
         "enter",
         "bubble"
       ],
-      "duration_ms": 140,
+      "duration_ms": 160,
       "file": "assets/sfx/pop.wav",
       "license": "original-synthesized-cc0",
       "desc": "Crisp upward bubble pop for element entrances."
+    },
+    {
+      "id": "record_scratch",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "twist",
+        "comedy",
+        "meme",
+        "stop"
+      ],
+      "duration_ms": 320,
+      "file": "assets/sfx/record_scratch.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Comedic vinyl record scratch for abrupt twists."
     },
     {
       "id": "scribble",
@@ -174,6 +335,36 @@
       "file": "assets/sfx/scribble.wav",
       "license": "original-synthesized-cc0",
       "desc": "Three-stroke marker scribble on paper."
+    },
+    {
+      "id": "stamp_slam",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "stamp",
+        "classified",
+        "dossier",
+        "impact"
+      ],
+      "duration_ms": 340,
+      "file": "assets/sfx/stamp_slam.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Heavy wooden ink-stamp slam for headlines and dossiers."
+    },
+    {
+      "id": "swoosh_fast",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "transition",
+        "whip",
+        "map",
+        "route"
+      ],
+      "duration_ms": 180,
+      "file": "assets/sfx/swoosh_fast.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Snappy whip-pan swoosh for fast cuts and routes."
     },
     {
       "id": "thud",
@@ -204,6 +395,21 @@
       "desc": "Short comical brass fanfare flourish."
     },
     {
+      "id": "typewriter",
+      "kind": "sfx",
+      "mood": null,
+      "tags": [
+        "newspaper",
+        "dossier",
+        "text",
+        "typing"
+      ],
+      "duration_ms": 620,
+      "file": "assets/sfx/typewriter.wav",
+      "license": "original-synthesized-cc0",
+      "desc": "Retro mechanical typewriter burst with carriage bell."
+    },
+    {
       "id": "whoosh",
       "kind": "sfx",
       "mood": null,
@@ -212,7 +418,7 @@
         "slide",
         "air"
       ],
-      "duration_ms": 260,
+      "duration_ms": 300,
       "file": "assets/sfx/whoosh.wav",
       "license": "original-synthesized-cc0",
       "desc": "Filtered air/paper whoosh for scene wipes and slides."

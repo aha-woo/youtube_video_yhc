@@ -156,7 +156,7 @@ export const KineticText: React.FC<KineticTextProps> = ({
     <>
       {sfxPath && (
         <Sequence from={enterFrame} layout="none">
-          <Audio src={staticFile(sfxPath)} volume={0.45} />
+          <Audio src={staticFile(sfxPath)} volume={0.20} />
         </Sequence>
       )}
       {content}

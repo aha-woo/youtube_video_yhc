@@ -73,10 +73,26 @@ def _extract_preview_frames(video_path: Path, timeline: TimelineFile, out_dir: P
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run full Stage-1 Stick-Figure Video-as-Code pipeline.")
+    parser = argparse.ArgumentParser(description="Run full Stick-Figure Video-as-Code pipeline.")
     parser.add_argument("--project", required=True, help="Project ID under projects/")
     parser.add_argument("--skip-voice", action="store_true", help="Reuse existing voice.wav and words.json.")
     parser.add_argument("--skip-render", action="store_true", help="Skip Remotion render and only mix/extract.")
+    parser.add_argument(
+        "--tts-backend",
+        choices=["auto", "elevenlabs", "edge_tts"],
+        default=None,
+        help="Override TTS_BACKEND for voice synthesis (use edge_tts for free draft runs).",
+    )
+    parser.add_argument(
+        "--draft",
+        action="store_true",
+        help="Fast draft render at 0.5x scale (960x540) for rapid pacing/layout review.",
+    )
+    parser.add_argument(
+        "--burn-subtitles",
+        action="store_true",
+        help="Burn hardcoded subtitles into video (default: off for YouTube widescreen; exports .srt instead).",
+    )
     args = parser.parse_args()
 
     project_dir = ROOT / "projects" / args.project
@@ -94,7 +110,10 @@ def main() -> None:
 
     # 2. Audio-First voice generation & WordBoundary alignment
     if not args.skip_voice or not (project_dir / "voice.wav").exists():
-        _run([py, str(ROOT / "pipeline" / "generate_voice.py"), "--project", args.project])
+        voice_cmd = [py, str(ROOT / "pipeline" / "generate_voice.py"), "--project", args.project]
+        if args.tts_backend:
+            voice_cmd.extend(["--backend", args.tts_backend])
+        _run(voice_cmd)
 
     # 3. Compile & validate timeline.json
     _run([py, str(ROOT / "pipeline" / "build_timeline.py"), "--project", args.project])
@@ -107,18 +126,21 @@ def main() -> None:
     raw_video = output_dir / "raw_video.mp4"
     thumb_png = output_dir / "thumbnail.png"
     props_file = output_dir / "render_props.json"
-    props_file.write_text(json.dumps({"includeBgmInRender": False}), encoding="utf-8")
+    props_file.write_text(
+        json.dumps({"includeBgmInRender": False, "showSubtitles": bool(args.burn_subtitles)}),
+        encoding="utf-8",
+    )
 
     if not args.skip_render:
-        _run(
-            [
-                "npx", "remotion", "render", "src/index.ts", "StickFigureVideo",
-                str(raw_video),
-                f"--props={props_file}",
-                "--concurrency=4",
-            ],
-            cwd=REMOTION_DIR,
-        )
+        render_cmd = [
+            "npx", "remotion", "render", "src/index.ts", "StickFigureVideo",
+            str(raw_video),
+            f"--props={props_file}",
+            "--concurrency=4",
+        ]
+        if args.draft:
+            render_cmd.append("--scale=0.5")
+        _run(render_cmd, cwd=REMOTION_DIR)
         _run(
             [
                 "npx", "remotion", "still", "src/index.ts", "Thumbnail",
@@ -130,10 +152,14 @@ def main() -> None:
     # 6. Mix mood-switched BGM + sidechain ducking + YouTube -14 LUFS loudnorm
     _run([py, str(ROOT / "pipeline" / "mix_audio.py"), "--project", args.project])
 
-    # 7. Extract inspection frames
+    # 7. Export YouTube external .srt subtitles
+    _run([py, str(ROOT / "pipeline" / "export_subtitles.py"), "--project", args.project])
+
+    # 8. Extract inspection frames
     _extract_preview_frames(output_dir / "final_video.mp4", timeline, frames_dir)
     print(f"\nDONE! Output ready at: {output_dir / 'final_video.mp4'}")
     print(f"Thumbnail ready at:    {thumb_png}")
+    print(f"Subtitles ready at:    {output_dir / 'subtitles_en.srt'}")
 
 
 if __name__ == "__main__":

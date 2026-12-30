@@ -57,7 +57,7 @@ export const TransitionWrapper: React.FC<TransitionWrapperProps> = ({
     <AbsoluteFill style={{ overflow: "hidden" }}>
       {sfxPath && (
         <Sequence from={0} layout="none">
-          <Audio src={staticFile(sfxPath)} volume={0.44} />
+          <Audio src={staticFile(sfxPath)} volume={0.18} />
         </Sequence>
       )}
       <AbsoluteFill

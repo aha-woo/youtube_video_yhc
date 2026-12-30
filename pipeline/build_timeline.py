@@ -10,6 +10,7 @@ from models import (
     BackgroundConfig,
     BgmTrack,
     CameraConfig,
+    DialogueLine,
     Scene,
     SceneElement,
     ScriptFile,
@@ -259,6 +260,14 @@ def compile_from_storyboard(project_dir: Path) -> TimelineFile:
                     raise ValueError(f"Unknown sfx '{el.sfx}' in scene '{sc_sb.id}' element '{el.id}'.")
                 sfx_path = sfx_map[el.sfx]["file"]
 
+            accessory_path = None
+            if el.accessory:
+                if el.accessory not in visual:
+                    raise ValueError(
+                        f"Scene '{sc_sb.id}' element '{el.id}' references unknown accessory '{el.accessory}'."
+                    )
+                accessory_path = visual[el.accessory]["file"]
+
             auto_outline = (
                 el.sticker_outline
                 if el.sticker_outline is not None
@@ -277,7 +286,10 @@ def compile_from_storyboard(project_dir: Path) -> TimelineFile:
                     style=el.style,
                     label=el.label,
                     scale=el.scale,
+                    y_offset=el.y_offset,
                     flip_x=el.flip_x,
+                    accessory=el.accessory,
+                    accessory_path=accessory_path,
                     enter_ms=enter_ms,
                     animation=el.animation,
                     sfx=el.sfx,
@@ -311,6 +323,67 @@ def compile_from_storyboard(project_dir: Path) -> TimelineFile:
                 st_copy.asset_path = visual[st_copy.asset_id]["file"]
             stats_out.append(st_copy)
 
+        # Resolve map_route config
+        map_route_out = sc_sb.map_route.model_copy(deep=True) if sc_sb.map_route else None
+
+        # Compile & validate dialogue bubbles
+        dialogue_out: list[DialogueLine] = []
+        if sc_sb.dialogue:
+            scene_span = max(600, sc_end - sc_start)
+            auto_step = max(450, int(scene_span / max(1, len(sc_sb.dialogue) + 0.4)))
+            for d_idx, dl in enumerate(sc_sb.dialogue):
+                if dl.cue_word:
+                    d_enter = _lead(
+                        _find_word_ms(words_doc, sc_sb.beat_id, dl.cue_word, sc_start + d_idx * auto_step),
+                        sc_start,
+                    )
+                elif dl.offset_ms is not None:
+                    d_enter = min(sc_end - 120, max(sc_start, sc_start + dl.offset_ms))
+                else:
+                    d_enter = min(sc_end - 120, sc_start + 120 + d_idx * auto_step)
+
+                d_sfx_path = None
+                if dl.sfx:
+                    if dl.sfx not in sfx_map:
+                        raise ValueError(
+                            f"Unknown dialogue sfx '{dl.sfx}' in scene '{sc_sb.id}' line {d_idx}."
+                        )
+                    d_sfx_path = sfx_map[dl.sfx]["file"]
+
+                dialogue_out.append(
+                    DialogueLine(
+                        speaker=dl.speaker,
+                        speaker_name=dl.speaker_name,
+                        text=dl.text,
+                        tone=dl.tone,
+                        enter_ms=d_enter,
+                        sfx=dl.sfx,
+                        sfx_path=d_sfx_path,
+                    )
+                )
+
+        # Validate & resolve character dossier portrait
+        dossier_out = None
+        if sc_sb.dossier:
+            dossier_out = sc_sb.dossier.model_copy(deep=True)
+            if dossier_out.portrait_asset_id:
+                if dossier_out.portrait_asset_id not in visual:
+                    raise ValueError(
+                        f"Scene '{sc_sb.id}' dossier references unknown portrait_asset_id '{dossier_out.portrait_asset_id}'."
+                    )
+                dossier_out.portrait_path = visual[dossier_out.portrait_asset_id]["file"]
+
+        # Validate & resolve quote card portrait
+        quote_out = None
+        if sc_sb.quote:
+            quote_out = sc_sb.quote.model_copy(deep=True)
+            if quote_out.portrait_asset_id:
+                if quote_out.portrait_asset_id not in visual:
+                    raise ValueError(
+                        f"Scene '{sc_sb.id}' quote references unknown portrait_asset_id '{quote_out.portrait_asset_id}'."
+                    )
+                quote_out.portrait_path = visual[quote_out.portrait_asset_id]["file"]
+
         scenes.append(
             Scene(
                 id=sc_sb.id,
@@ -330,6 +403,10 @@ def compile_from_storyboard(project_dir: Path) -> TimelineFile:
                 milestones=list(sc_sb.milestones),
                 newspaper=newspaper_out,
                 stats=stats_out,
+                map_route=map_route_out,
+                dialogue=dialogue_out,
+                dossier=dossier_out,
+                quote=quote_out,
                 camera=CameraConfig(
                     zoom_from=sc_sb.camera.zoom_from,
                     zoom_to=sc_sb.camera.zoom_to,

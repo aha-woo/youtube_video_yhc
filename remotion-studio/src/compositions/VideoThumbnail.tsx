@@ -115,11 +115,12 @@ export const VideoThumbnail: React.FC = () => {
         <div
           style={{
             fontFamily: THEME.fontStamp,
-            fontSize: cfg.title_line1.length > 10 ? 84 : 108,
+            fontSize: cfg.title_line1.length >= 12 ? 78 : cfg.title_line1.length >= 9 ? 94 : 108,
             lineHeight: 0.96,
             color: THEME.ink,
             letterSpacing: "0.02em",
             textShadow: `5px 5px 0px ${THEME.paperCard}`,
+            whiteSpace: "nowrap",
           }}
         >
           {cfg.title_line1}
@@ -127,12 +128,13 @@ export const VideoThumbnail: React.FC = () => {
         <div
           style={{
             fontFamily: THEME.fontStamp,
-            fontSize: cfg.title_line2.length > 10 ? 92 : 128,
+            fontSize: cfg.title_line2.length >= 12 ? 84 : cfg.title_line2.length >= 9 ? 102 : 126,
             lineHeight: 0.94,
             color: THEME.red,
             letterSpacing: "0.02em",
             textShadow: `6px 6px 0px ${THEME.ink}`,
-            marginTop: 6,
+            marginTop: 8,
+            whiteSpace: "nowrap",
           }}
         >
           {cfg.title_line2}
@@ -144,10 +146,10 @@ export const VideoThumbnail: React.FC = () => {
         src={staticFile(leftPath)}
         style={{
           position: "absolute",
-          left: 112,
-          bottom: 12,
-          width: 380,
-          height: 380,
+          left: 118,
+          bottom: 10,
+          width: 350,
+          height: 350,
           objectFit: "contain",
           filter: hasBg ? STICKER : undefined,
           zIndex: 4,

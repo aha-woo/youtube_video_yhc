@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" stroke="#1C1C1E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="256" cy="462" rx="84" ry="11" fill="#1C1C1E" fill-opacity="0.11" stroke="none" />
+  <path d="M180 68 Q190 52 180 36 M256 58 Q266 42 256 26 M332 68 Q342 52 332 36" stroke="#D94E3B" stroke-width="7" />
+  <path d="M226 322 Q204 384 204 453" />
+  <path d="M280 322 Q304 384 302 453" />
+  <path d="M188 453 L218 453" />
+  <path d="M290 453 L320 453" />
+  <path d="M254 322 C230 278 242 232 288 210" />
+  <path d="M276 226 C248 266 224 316 212 368" />
+  <path d="M284 226 C312 268 308 316 296 368" />
+  <circle cx="308" cy="162" r="54" fill="#FFFDF8" stroke="#1C1C1E" stroke-width="11" />
+  <path d="M236 146 C224 162 234 176 244 162 Z" fill="#2B5B84" stroke="#2B5B84" stroke-width="4" />
+  <path d="M378 158 C368 172 378 184 386 172 Z" fill="#2B5B84" stroke="#2B5B84" stroke-width="4" />
+  <path d="M282 150 L298 164 M298 150 L282 164" stroke-width="7" />
+  <path d="M320 150 L336 164 M336 150 L320 164" stroke-width="7" />
+  <path d="M292 184 Q310 176 328 184 Q324 206 310 206 Q296 206 292 184 Z" fill="#D94E3B" stroke="#1C1C1E" stroke-width="6.5" />
+</svg>

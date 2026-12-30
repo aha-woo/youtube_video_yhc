@@ -69,44 +69,54 @@ def _soft_reverb(stereo: np.ndarray, mix: float = 0.16) -> np.ndarray:
     return stereo * (1.0 - mix) + wet * mix
 
 
+def _organic_sfx_polish(
+    stereo: np.ndarray,
+    *,
+    lpf_hz: float = 3400.0,
+    fade_in_ms: float = 10.0,
+    fade_out_ms: float = 40.0,
+    reverb_mix: float = 0.22,
+) -> np.ndarray:
+    """Warm, gentle editorial polish so SFX never sound harsh, clicky, or plastic."""
+    out = _lowpass(stereo, lpf_hz, order=2)
+    out = _soft_reverb(out, mix=reverb_mix)
+    n = len(out)
+    fi = min(n // 3, max(1, int(SR * fade_in_ms / 1000.0)))
+    fo = min(n // 2, max(1, int(SR * fade_out_ms / 1000.0)))
+    out[:fi] *= (np.linspace(0.0, 1.0, fi) ** 1.5)[:, None]
+    out[-fo:] *= (np.linspace(1.0, 0.0, fo) ** 1.8)[:, None]
+    return out
+
+
 # ---------------------------------------------------------------------------
-# SFX Generators
+# SFX Generators (warm organic documentary palette — soft attack, rolled-off highs)
 # ---------------------------------------------------------------------------
 
 def make_pop() -> np.ndarray:
-    dur = 0.14
+    # Warm wooden marimba/cork pop (no sharp sine chirp)
+    dur = 0.16
     n = int(SR * dur)
     t = np.linspace(0.0, dur, n, endpoint=False)
-    freq = np.linspace(260.0, 740.0, n) * (1.0 - 0.12 * (t / dur) ** 2)
+    freq = np.linspace(220.0, 440.0, n) * np.exp(-t * 2.2)
     phase = 2.0 * np.pi * np.cumsum(freq) / SR
-    sig = np.sin(phase) + 0.22 * np.sin(2.0 * phase)
-    env = _env_ad(n, attack_ms=3.0, decay_curve=6.5)
-    # tiny transient click
-    click = np.exp(-t * 420.0) * 0.25 * np.sin(2 * np.pi * 1600 * t)
-    mono = (sig * env + click)
-    return _stereo(mono, 0.0)
+    wood = np.sin(phase) * np.exp(-t * 26.0) + 0.16 * np.sin(2.0 * phase) * np.exp(-t * 42.0)
+    return _organic_sfx_polish(_stereo(wood, 0.0), lpf_hz=2400.0, fade_in_ms=6.0, fade_out_ms=35.0, reverb_mix=0.20)
 
 
 def make_whoosh() -> np.ndarray:
-    dur = 0.26
+    # Soft papery brush sweep
+    dur = 0.30
     n = int(SR * dur)
     t = np.linspace(0.0, dur, n, endpoint=False)
     rng = np.random.default_rng(101)
     noise = rng.standard_normal(n)
-    # Smoothly sweep three band-passed layers for a crisp paper/air whoosh
-    lo = _bandpass(noise, 240, 650, order=2)
-    mid = _bandpass(noise, 650, 1800, order=2)
-    hi = _bandpass(noise, 1400, 3400, order=2)
-    pos = np.sin(np.pi * t / dur)
-    w_lo = np.clip(1.0 - t / (dur * 0.65), 0.0, 1.0)
-    w_mid = pos ** 1.1
-    w_hi = np.clip((t / dur - 0.15) * 1.4, 0.0, 1.0) * np.clip(1.0 - (t / dur - 0.55) * 2.0, 0.0, 1.0)
-    mono = (lo * w_lo * 0.55 + mid * w_mid * 0.9 + hi * w_hi * 0.5) * (pos ** 1.5)
-    # Slight stereo pan sweep
-    pan = np.linspace(-0.45, 0.45, n)
-    left = mono * np.cos((pan + 1.0) * np.pi / 4.0)
-    right = mono * np.sin((pan + 1.0) * np.pi / 4.0)
-    return np.stack([left, right], axis=1)
+    lo = _bandpass(noise, 180, 520, order=2)
+    mid = _bandpass(noise, 480, 1400, order=2)
+    pos = np.sin(np.pi * t / dur) ** 1.7
+    mono = (lo * 0.65 + mid * 0.75) * pos
+    pan = np.linspace(-0.28, 0.28, n)
+    st = np.stack([mono * np.cos((pan + 1.0) * np.pi / 4.0), mono * np.sin((pan + 1.0) * np.pi / 4.0)], axis=1)
+    return _organic_sfx_polish(st, lpf_hz=2200.0, fade_in_ms=22.0, fade_out_ms=50.0, reverb_mix=0.24)
 
 
 def make_scribble() -> np.ndarray:
@@ -160,24 +170,22 @@ def make_ding() -> np.ndarray:
 
 
 def make_error() -> np.ndarray:
-    dur = 0.32
+    # Soft muted wooden marimba two-note downward drop (replaces harsh digital buzz)
+    dur = 0.38
     n = int(SR * dur)
     mono = np.zeros(n, dtype=np.float64)
-    notes = [(0.00, 0.13, 320.0), (0.14, 0.30, 235.0)]
+    notes = [(0.00, 0.17, 349.23), (0.14, 0.36, 261.63)]
     for s0, s1, freq in notes:
         i0, i1 = int(s0 * SR), int(s1 * SR)
         m = i1 - i0
         t = np.linspace(0.0, s1 - s0, m, endpoint=False)
         sig = (
             np.sin(2 * np.pi * freq * t)
-            + 0.45 * np.sin(2 * np.pi * 2 * freq * t)
-            + 0.25 * np.sin(2 * np.pi * 3 * freq * t)
+            + 0.18 * np.sin(2 * np.pi * 2 * freq * t) * np.exp(-t * 14.0)
         )
-        sig = np.tanh(sig * 1.1)
-        env = _env_ad(m, attack_ms=4.0, decay_curve=3.2)
-        env[-min(250, m) :] *= np.linspace(1.0, 0.0, min(250, m))
+        env = np.minimum(1.0, t / 0.012) * np.exp(-t * 11.0)
         mono[i0:i1] += sig * env
-    return _stereo(mono, 0.0)
+    return _organic_sfx_polish(_stereo(mono, 0.0), lpf_hz=1800.0, fade_in_ms=10.0, fade_out_ms=50.0, reverb_mix=0.25)
 
 
 # ---------------------------------------------------------------------------
@@ -496,6 +504,302 @@ def make_bgm_epic() -> np.ndarray:
     return _lowpass(_soft_reverb(buf, mix=0.28), 2100.0)
 
 
+# ---------------------------------------------------------------------------
+# Expanded V2.2 SFX Generators
+# ---------------------------------------------------------------------------
+
+def make_typewriter() -> np.ndarray:
+    dur = 0.62
+    n = int(SR * dur)
+    rng = np.random.default_rng(606)
+    mono = np.zeros(n, dtype=np.float64)
+    # 5 crisp mechanical key clacks
+    key_times = [0.02, 0.10, 0.17, 0.26, 0.34]
+    for idx, kt in enumerate(key_times):
+        i0 = int(kt * SR)
+        m = min(int(0.032 * SR), n - i0)
+        tt = np.linspace(0.0, m / SR, m, endpoint=False)
+        click = _bandpass(rng.standard_normal(m), 1800, 6200, order=2) * np.exp(-tt * 140.0)
+        metal = np.sin(2 * np.pi * (2400 + idx * 140) * tt) * np.exp(-tt * 110.0) * 0.28
+        mono[i0 : i0 + m] += (click * 1.1 + metal) * (0.82 + 0.18 * (idx % 2))
+    # Carriage return ping at end
+    i_bell = int(0.42 * SR)
+    mb = n - i_bell
+    tb = np.linspace(0.0, mb / SR, mb, endpoint=False)
+    bell = (
+        np.sin(2 * np.pi * 2349.3 * tb) * np.exp(-tb * 14.0)
+        + 0.45 * np.sin(2 * np.pi * 4698.6 * tb) * np.exp(-tb * 22.0)
+    )
+    mono[i_bell:] += bell * 0.52
+    return _soft_reverb(_stereo(mono, 0.05), mix=0.14)
+
+
+def make_stamp_slam() -> np.ndarray:
+    dur = 0.34
+    n = int(SR * dur)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    rng = np.random.default_rng(607)
+    # Heavy desk thump + crisp ink-pad slap
+    freq = 170.0 * np.exp(-t * 20.0) + 42.0
+    phase = 2.0 * np.pi * np.cumsum(freq) / SR
+    sub = np.sin(phase) * np.exp(-t * 11.5)
+    slap = _bandpass(rng.standard_normal(n), 600, 2600, order=2) * np.exp(-t * 75.0) * 0.9
+    wood = np.sin(2 * np.pi * 290.0 * t) * np.exp(-t * 32.0) * 0.45
+    mono = np.tanh((sub * 1.15 + slap + wood) * 1.35)
+    return _soft_reverb(_stereo(mono, 0.0), mix=0.12)
+
+
+def make_camera_shutter() -> np.ndarray:
+    dur = 0.28
+    n = int(SR * dur)
+    rng = np.random.default_rng(608)
+    mono = np.zeros(n, dtype=np.float64)
+    # Two-stage mechanical leaf shutter click
+    for t0, f_lo, f_hi, amp in [(0.01, 2200, 7000, 1.0), (0.065, 1400, 5200, 0.85)]:
+        i0 = int(t0 * SR)
+        m = min(int(0.035 * SR), n - i0)
+        tt = np.linspace(0.0, m / SR, m, endpoint=False)
+        snap = _bandpass(rng.standard_normal(m), f_lo, f_hi, order=2) * np.exp(-tt * 150.0)
+        spring = np.sin(2 * np.pi * 1650 * tt) * np.exp(-tt * 95.0) * 0.25
+        mono[i0 : i0 + m] += (snap + spring) * amp
+    # Subtle vintage flash recharge shimmer
+    i_fl = int(0.08 * SR)
+    mf = n - i_fl
+    tf = np.linspace(0.0, mf / SR, mf, endpoint=False)
+    sweep = np.linspace(1900.0, 4400.0, mf)
+    ph = 2.0 * np.pi * np.cumsum(sweep) / SR
+    mono[i_fl:] += np.sin(ph) * np.exp(-tf * 14.0) * 0.14
+    return _stereo(mono, 0.0)
+
+
+def make_record_scratch() -> np.ndarray:
+    # Gentle muted tape-stop dip (soft, documentary-friendly comedic pause)
+    dur = 0.32
+    n = int(SR * dur)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    freq = 420.0 * np.exp(-t * 7.5) + 95.0
+    phase = 2.0 * np.pi * np.cumsum(freq) / SR
+    sig = np.sin(phase) + 0.18 * np.sin(2 * phase)
+    rng = np.random.default_rng(609)
+    brush = _bandpass(rng.standard_normal(n), 450, 1600, order=2) * 0.18
+    env = np.sin(np.pi * t / dur) ** 1.2
+    mono = (sig * 0.72 + brush) * env
+    return _organic_sfx_polish(_stereo(mono, 0.0), lpf_hz=1800.0, fade_in_ms=12.0, fade_out_ms=45.0, reverb_mix=0.22)
+
+
+def make_clock_tick() -> np.ndarray:
+    dur = 0.52
+    n = int(SR * dur)
+    rng = np.random.default_rng(610)
+    mono = np.zeros(n, dtype=np.float64)
+    # Antique tick (higher) + tock (lower)
+    for t0, f0, amp in [(0.02, 2150.0, 0.95), (0.27, 1680.0, 0.82)]:
+        i0 = int(t0 * SR)
+        m = min(int(0.055 * SR), n - i0)
+        tt = np.linspace(0.0, m / SR, m, endpoint=False)
+        wood = np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 95.0)
+        click = _bandpass(rng.standard_normal(m), 2400, 6400, order=2) * np.exp(-tt * 170.0) * 0.65
+        mono[i0 : i0 + m] += (wood + click) * amp
+    return _soft_reverb(_stereo(mono, 0.0), mix=0.14)
+
+
+def make_cash_register() -> np.ndarray:
+    dur = 0.58
+    n = int(SR * dur)
+    rng = np.random.default_rng(611)
+    mono = np.zeros(n, dtype=np.float64)
+    # Mechanical drawer clack
+    i0 = int(0.01 * SR)
+    m0 = int(0.06 * SR)
+    t0 = np.linspace(0.0, m0 / SR, m0, endpoint=False)
+    mono[i0 : i0 + m0] += _bandpass(rng.standard_normal(m0), 1200, 4800, order=2) * np.exp(-t0 * 80.0) * 0.75
+    # Bright dual coin/bell cha-ching
+    for start_s, base_f, amp in [(0.08, 2093.0, 0.72), (0.14, 2637.0, 0.88)]:
+        ib = int(start_s * SR)
+        mb = n - ib
+        tb = np.linspace(0.0, mb / SR, mb, endpoint=False)
+        bell = (
+            np.sin(2 * np.pi * base_f * tb) * np.exp(-tb * 7.5)
+            + 0.45 * np.sin(2 * np.pi * base_f * 2.02 * tb) * np.exp(-tb * 12.0)
+            + 0.22 * np.sin(2 * np.pi * base_f * 3.01 * tb) * np.exp(-tb * 18.0)
+        )
+        mono[ib:] += bell * amp * np.minimum(1.0, tb / 0.003)
+    return _soft_reverb(_stereo(mono, 0.05), mix=0.22)
+
+
+def make_cannon_boom() -> np.ndarray:
+    dur = 0.82
+    n = int(SR * dur)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    rng = np.random.default_rng(612)
+    freq = 115.0 * np.exp(-t * 9.5) + 34.0
+    phase = 2.0 * np.pi * np.cumsum(freq) / SR
+    thump = np.sin(phase) * np.exp(-t * 4.8)
+    rumble = _lowpass(rng.standard_normal(n), 420.0, order=2) * np.exp(-t * 3.8) * 1.15
+    crack = _bandpass(rng.standard_normal(n), 500, 2200, order=2) * np.exp(-t * 32.0) * 0.75
+    mono = np.tanh((thump * 1.1 + rumble + crack) * 1.35)
+    return _soft_reverb(_lowpass(_stereo(mono, 0.0), 1800.0), mix=0.26)
+
+
+def make_swoosh_fast() -> np.ndarray:
+    dur = 0.18
+    n = int(SR * dur)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    rng = np.random.default_rng(613)
+    raw = rng.standard_normal(n)
+    mid = _bandpass(raw, 900, 3200, order=2)
+    hi = _bandpass(raw, 2200, 5600, order=2)
+    env = np.sin(np.pi * t / dur) ** 1.35
+    mono = (mid * 0.75 + hi * 0.65) * env
+    pan = np.linspace(-0.55, 0.55, n)
+    return np.stack([mono * np.cos((pan + 1.0) * np.pi / 4.0), mono * np.sin((pan + 1.0) * np.pi / 4.0)], axis=1)
+
+
+def make_chime_reveal() -> np.ndarray:
+    dur = 0.76
+    n = int(SR * dur)
+    mono = np.zeros(n, dtype=np.float64)
+    # Warm rising Cmaj9 arpeggio shimmer
+    notes = [(0.00, 523.25), (0.07, 659.25), (0.14, 783.99), (0.21, 987.77), (0.28, 1174.66)]
+    for s0, f in notes:
+        i0 = int(s0 * SR)
+        m = n - i0
+        tt = np.linspace(0.0, m / SR, m, endpoint=False)
+        tone = (
+            np.sin(2 * np.pi * f * tt) * np.exp(-tt * 5.2)
+            + 0.30 * np.sin(2 * np.pi * f * 2.0 * tt) * np.exp(-tt * 8.5)
+        )
+        mono[i0:] += tone * np.minimum(1.0, tt / 0.006) * 0.45
+    return _soft_reverb(_stereo(mono, 0.0), mix=0.30)
+
+
+# ---------------------------------------------------------------------------
+# Expanded V2.2 BGM Loop Generators
+# ---------------------------------------------------------------------------
+
+def make_bgm_mystery() -> np.ndarray:
+    # 12 bars at 104 BPM (~27.7s) sneaky pizzicato bass + soft vibraphone in A minor
+    bpm = 104.0
+    beat = 60.0 / bpm
+    total_s = 48 * beat
+    buf = np.zeros((int(SR * total_s), 2), dtype=np.float64)
+    walks = [
+        [45, 48, 52, 51],  # Am chromatic sneak
+        [45, 48, 50, 49],
+        [41, 45, 48, 47],  # Fmaj
+        [40, 44, 47, 46],  # E7
+    ]
+    vibes = [
+        [69, 72, 76],
+        [67, 71, 74],
+        [65, 69, 72],
+        [64, 68, 71],
+    ]
+    rng = np.random.default_rng(701)
+    for bar in range(12):
+        w = walks[bar % 4]
+        vc = vibes[bar % 4]
+        t0 = bar * 4 * beat
+        for b, note in enumerate(w):
+            _place(buf, _stereo(_pluck(_midi_to_hz(note), 0.32, bright=0.30, decay=7.5) * 0.34, -0.12), t0 + b * beat)
+        # Mysteriously floating off-beat vibraphone tones
+        if bar % 2 == 0:
+            _place(buf, _stereo(_pluck(_midi_to_hz(vc[0]), 0.9, bright=0.16, decay=3.0) * 0.16, 0.25), t0 + 1.5 * beat)
+            _place(buf, _stereo(_pluck(_midi_to_hz(vc[2]), 0.8, bright=0.16, decay=3.2) * 0.14, -0.25), t0 + 3.0 * beat)
+        else:
+            _place(buf, _stereo(_pluck(_midi_to_hz(vc[1]), 0.85, bright=0.16, decay=3.2) * 0.15, 0.18), t0 + 2.5 * beat)
+        _place(buf, _stereo(_shaker(rng, 0.04) * 0.03, 0.22), t0 + 0.5 * beat)
+        _place(buf, _stereo(_shaker(rng, 0.04) * 0.03, -0.22), t0 + 2.5 * beat)
+    return _lowpass(_soft_reverb(buf, mix=0.28), 2300.0)
+
+
+def make_bgm_somber() -> np.ndarray:
+    # 8 bars at 76 BPM (~25.3s) reflective minor cello/pad swell + sparse piano in C minor
+    bpm = 76.0
+    beat = 60.0 / bpm
+    total_s = 32 * beat
+    buf = np.zeros((int(SR * total_s), 2), dtype=np.float64)
+    prog = [
+        (36, [48, 51, 55, 60]),  # Cm
+        (32, [44, 48, 51, 55]),  # Abmaj7
+        (34, [46, 50, 53, 58]),  # Bb
+        (31, [43, 46, 50, 55]),  # Gm
+    ]
+    for bar in range(8):
+        bm, chord = prog[bar % 4]
+        t0 = bar * 4 * beat
+        _place(buf, _stereo(_warm_pad_chord([_midi_to_hz(m) for m in chord], 4 * beat) * 0.34, 0.0), t0)
+        _place(buf, _stereo(_warm_pad_chord([_midi_to_hz(bm)], 4 * beat) * 0.24, 0.0), t0)
+        # Sparse contemplative piano drops
+        _place(buf, _stereo(_pluck(_midi_to_hz(chord[2] + 12), 1.4, bright=0.14, decay=2.4) * 0.14, -0.18), t0 + 1.0 * beat)
+        _place(buf, _stereo(_pluck(_midi_to_hz(chord[1] + 12), 1.2, bright=0.14, decay=2.6) * 0.12, 0.18), t0 + 3.0 * beat)
+    return _lowpass(_soft_reverb(buf, mix=0.32), 1950.0)
+
+
+def make_bgm_triumph() -> np.ndarray:
+    # 8 bars at 116 BPM (~16.6s) bright heroic major horn/pad + light snare march in F major
+    bpm = 116.0
+    beat = 60.0 / bpm
+    total_s = 32 * beat
+    buf = np.zeros((int(SR * total_s), 2), dtype=np.float64)
+    prog = [
+        (41, [53, 57, 60, 65]),  # F
+        (48, [55, 60, 64, 67]),  # C
+        (46, [53, 58, 62, 65]),  # Bb
+        (48, [55, 60, 64, 67]),  # C
+    ]
+    rng = np.random.default_rng(703)
+    for bar in range(8):
+        bm, chord = prog[bar % 4]
+        t0 = bar * 4 * beat
+        _place(buf, _stereo(_warm_pad_chord([_midi_to_hz(m) for m in chord], 4 * beat) * 0.28, 0.0), t0)
+        for b_off in (0.0, 2.0):
+            _place(buf, _stereo(_soft_bass(_midi_to_hz(bm), beat * 1.3) * 0.30, 0.0), t0 + b_off * beat)
+            _place(buf, _stereo(_kick(0.16) * 0.28, 0.0), t0 + b_off * beat)
+        # Uplifting horn/bell motif
+        for idx, offset in enumerate([0.0, 0.75, 1.5, 2.5]):
+            nm = chord[idx % len(chord)] + 12
+            _place(buf, _stereo(_pluck(_midi_to_hz(nm), 0.45, bright=0.32, decay=4.5) * 0.16, -0.2 + idx * 0.13), t0 + offset * beat)
+        for s in (1.0, 3.0):
+            _place(buf, _stereo(_shaker(rng, 0.05) * 0.05, 0.25 if s == 1.0 else -0.25), t0 + s * beat)
+    return _lowpass(_soft_reverb(buf, mix=0.24), 2500.0)
+
+
+def make_bgm_jazz_noir() -> np.ndarray:
+    # 12 bars at 108 BPM (~26.7s) swung walking bass + warm muted Rhodes chords in D minor 7
+    bpm = 108.0
+    beat = 60.0 / bpm
+    total_s = 48 * beat
+    buf = np.zeros((int(SR * total_s), 2), dtype=np.float64)
+    walks = [
+        [38, 41, 43, 45],  # Dm7
+        [43, 46, 48, 50],  # Gm7
+        [48, 47, 45, 43],  # C9
+        [45, 44, 43, 41],  # A7alt
+    ]
+    chords = [
+        [53, 57, 60, 64],  # Dm9
+        [55, 58, 62, 65],  # Gm7
+        [55, 58, 62, 64],  # C9
+        [52, 55, 58, 61],  # A7b9
+    ]
+    rng = np.random.default_rng(704)
+    for bar in range(12):
+        w = walks[bar % 4]
+        ch = chords[bar % 4]
+        t0 = bar * 4 * beat
+        for b, note in enumerate(w):
+            _place(buf, _stereo(_soft_bass(_midi_to_hz(note), beat * 0.92) * 0.34, -0.08), t0 + b * beat)
+        # Swung muted Rhodes comping on beats 0 and 2.66
+        for comp_off, dur_m in [(0.0, 1.5), (2.66, 1.1)]:
+            freqs = [_midi_to_hz(m) for m in ch]
+            _place(buf, _stereo(_warm_pad_chord(freqs, dur_m * beat) * 0.24, 0.14), t0 + comp_off * beat)
+        # Light jazz ride/brush swing pattern
+        for r_off, amp in [(0.0, 0.032), (1.0, 0.038), (1.66, 0.026), (2.0, 0.032), (3.0, 0.038), (3.66, 0.026)]:
+            _place(buf, _stereo(_shaker(rng, 0.045) * amp, 0.30), t0 + r_off * beat)
+    return _lowpass(_soft_reverb(buf, mix=0.24), 2350.0)
+
+
 AUDIO_SPECS: list[tuple[str, str, str | None, list[str], str, Callable[[], np.ndarray], float]] = [
     ("pop", "sfx", None, ["ui", "enter", "bubble"], "Crisp upward bubble pop for element entrances.", make_pop, 0.78),
     ("whoosh", "sfx", None, ["transition", "slide", "air"], "Filtered air/paper whoosh for scene wipes and slides.", make_whoosh, 0.75),
@@ -506,12 +810,25 @@ AUDIO_SPECS: list[tuple[str, str, str | None, list[str], str, Callable[[], np.nd
     ("page_turn", "sfx", None, ["transition", "chapter", "paper"], "Crisp papery page flip for chapter transitions.", make_page_turn, 0.72),
     ("trumpet", "sfx", None, ["fanfare", "royal", "napoleon"], "Short comical brass fanfare flourish.", make_trumpet, 0.72),
     ("drumroll", "sfx", None, ["suspense", "chapter", "reveal"], "Taut accelerating snare drumroll for reveals.", make_drumroll, 0.78),
+    ("typewriter", "sfx", None, ["newspaper", "dossier", "text", "typing"], "Retro mechanical typewriter burst with carriage bell.", make_typewriter, 0.72),
+    ("stamp_slam", "sfx", None, ["stamp", "classified", "dossier", "impact"], "Heavy wooden ink-stamp slam for headlines and dossiers.", make_stamp_slam, 0.82),
+    ("camera_shutter", "sfx", None, ["photo", "flash", "archive", "newspaper"], "Vintage mechanical camera shutter click and flash.", make_camera_shutter, 0.74),
+    ("record_scratch", "sfx", None, ["twist", "comedy", "meme", "stop"], "Comedic vinyl record scratch for abrupt twists.", make_record_scratch, 0.74),
+    ("clock_tick", "sfx", None, ["time", "timeline", "countdown", "suspense"], "Antique pocket-watch tick-tock double beat.", make_clock_tick, 0.70),
+    ("cash_register", "sfx", None, ["money", "economy", "finance", "stat"], "Mechanical drawer click with dual cha-ching coin bell.", make_cash_register, 0.74),
+    ("cannon_boom", "sfx", None, ["battle", "war", "explosion", "history"], "Muffled historical cannon boom with deep rumble.", make_cannon_boom, 0.84),
+    ("swoosh_fast", "sfx", None, ["transition", "whip", "map", "route"], "Snappy whip-pan swoosh for fast cuts and routes.", make_swoosh_fast, 0.72),
+    ("chime_reveal", "sfx", None, ["quote", "insight", "magic", "reveal"], "Warm rising harp/celesta arpeggio for quotes and reveals.", make_chime_reveal, 0.72),
     ("curious_pizzicato_01", "bgm", "curious", ["loop", "pizzicato", "explainer", "history"], "Upbeat curious plucked loop for hooks and setup.", make_bgm_curious, 0.65),
     ("intense_march_01", "bgm", "intense", ["loop", "tension", "march", "battle"], "Driving low-end marching pulse for conflict and stakes.", make_bgm_intense, 0.65),
     ("sarcastic_quirky_01", "bgm", "sarcastic", ["loop", "quirky", "comedy", "irony"], "Cheeky syncopated bounce for ironic twists.", make_bgm_sarcastic, 0.65),
     ("relief_warm_01", "bgm", "relief", ["loop", "warm", "outro", "resolve"], "Warm electric-piano chord progression for payoffs and outros.", make_bgm_relief, 0.62),
     ("baroque_harpsichord_01", "bgm", "baroque", ["loop", "harpsichord", "europe", "1800s"], "Lively baroque harpsichord and pizzicato loop for royal history.", make_bgm_baroque, 0.62),
     ("epic_tension_01", "bgm", "epic", ["loop", "epic", "empire", "intro"], "Stately low strings and timpani pulse for dramatic openings.", make_bgm_epic, 0.64),
+    ("mystery_detective_01", "bgm", "mystery", ["loop", "mystery", "intrigue", "dossier"], "Sneaky minor pizzicato bass and soft vibraphone for intrigue.", make_bgm_mystery, 0.64),
+    ("somber_strings_01", "bgm", "somber", ["loop", "somber", "tragedy", "defeat"], "Reflective minor cello pad and sparse piano for serious moments.", make_bgm_somber, 0.62),
+    ("triumph_brass_01", "bgm", "triumph", ["loop", "triumph", "victory", "discovery"], "Uplifting major horn/bell march for breakthroughs and wins.", make_bgm_triumph, 0.64),
+    ("jazz_noir_01", "bgm", "jazz_noir", ["loop", "jazz", "noir", "1920s", "finance"], "Swung walking bass and muted Rhodes for modern-era tales.", make_bgm_jazz_noir, 0.62),
 ]
 
 
@@ -525,6 +842,7 @@ def _wav_duration_ms(path: Path) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Initialize persistent local SFX/BGM library.")
     parser.add_argument("--force", action="store_true", help="Regenerate existing WAV files.")
+    parser.add_argument("--sfx-only", action="store_true", help="Only generate/regenerate SFX (leave upgraded real BGM untouched).")
     args = parser.parse_args()
 
     CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -537,6 +855,8 @@ def main() -> None:
     generated = 0
     skipped = 0
     for asset_id, kind, mood, tags, desc, builder, peak in AUDIO_SPECS:
+        if args.sfx_only and kind != "sfx":
+            continue
         target_dir = SFX_DIR if kind == "sfx" else BGM_DIR
         wav_path = target_dir / f"{asset_id}.wav"
         rel_path = wav_path.relative_to(ROOT).as_posix()
@@ -545,6 +865,9 @@ def main() -> None:
             skipped += 1
         else:
             audio = builder()
+            if kind == "sfx":
+                audio = _organic_sfx_polish(audio, lpf_hz=3200.0, fade_in_ms=8.0, fade_out_ms=35.0, reverb_mix=0.20)
+                peak = min(peak, 0.58)
             duration_ms = _write_wav(wav_path, audio, peak=peak)
             generated += 1
 
@@ -565,7 +888,7 @@ def main() -> None:
 
     assets_list = sorted(existing.values(), key=lambda x: (x["kind"], x["id"]))
     CATALOG_PATH.write_text(
-        json.dumps({"version": 1, "assets": assets_list}, indent=2, ensure_ascii=False),
+        json.dumps({"version": 2, "assets": assets_list}, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
     print(f"Audio library ready: generated={generated}, skipped={skipped}, total_catalog={len(assets_list)}")

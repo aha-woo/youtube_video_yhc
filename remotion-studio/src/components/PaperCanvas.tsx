@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { THEME } from "../theme";
+import paperGrainTile from "../assets/paper_grain_tile.png";
 
 export const PaperCanvas: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   return (
@@ -29,23 +30,15 @@ export const PaperCanvas: React.FC<{ children?: React.ReactNode }> = ({ children
           pointerEvents: "none",
         }}
       />
-      {/* Organic paper grain via SVG feTurbulence */}
-      <svg
-        width="100%"
-        height="100%"
-        style={{ position: "absolute", inset: 0, opacity: 0.09, pointerEvents: "none" }}
-      >
-        <filter id="paper-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.72"
-            numOctaves="2"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#paper-grain)" />
-      </svg>
+      {/* Pre-baked static paper grain tile (replaces per-frame SVG feTurbulence for 2-4x faster renders) */}
+      <AbsoluteFill
+        style={{
+          backgroundImage: `url(${paperGrainTile})`,
+          backgroundRepeat: "repeat",
+          backgroundSize: "256px 256px",
+          pointerEvents: "none",
+        }}
+      />
       {/* Hand-drawn margin frame */}
       <div
         style={{

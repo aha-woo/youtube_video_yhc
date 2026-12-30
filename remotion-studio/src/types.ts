@@ -4,7 +4,11 @@ export type Mood =
   | "sarcastic"
   | "relief"
   | "baroque"
-  | "epic";
+  | "epic"
+  | "mystery"
+  | "somber"
+  | "triumph"
+  | "jazz_noir";
 
 export type LayoutType =
   | "single_center"
@@ -17,7 +21,11 @@ export type LayoutType =
   | "clip_narrator"
   | "timeline_strip"
   | "newspaper_flash"
-  | "stat_counter";
+  | "stat_counter"
+  | "map_route"
+  | "dialogue_bubbles"
+  | "character_dossier"
+  | "quote_card";
 
 export type TransitionType = "none" | "fade_paper" | "wipe_left" | "zoom_cut";
 export type KenBurnsType = "zoom_in" | "zoom_out" | "pan_left" | "pan_right" | "static";
@@ -100,7 +108,10 @@ export interface SceneElement {
   style?: TextStyle | null;
   label?: string | null;
   scale?: number;
+  y_offset?: number;
   flip_x?: boolean;
+  accessory?: string | null;
+  accessory_path?: string | null;
   enter_ms: number;
   animation: AnimationType;
   sfx?: string | null;
@@ -139,6 +150,59 @@ export interface StatItem {
   asset_path?: string | null;
 }
 
+export interface MapRouteStop {
+  label: string;
+  sublabel?: string | null;
+  x: number;
+  y: number;
+  highlight?: boolean;
+}
+
+export interface MapRouteConfig {
+  region_label?: string | null;
+  distance_label?: string | null;
+  theme_tone?: "parchment" | "blueprint";
+  stops: MapRouteStop[];
+}
+
+export interface DialogueLine {
+  speaker: "left" | "right";
+  speaker_name?: string | null;
+  text: string;
+  tone?: "normal" | "shout" | "whisper" | "sarcastic";
+  enter_ms: number;
+  sfx?: string | null;
+  sfx_path?: string | null;
+}
+
+export interface DossierFact {
+  key: string;
+  value: string;
+  highlight?: boolean;
+}
+
+export interface DossierConfig {
+  header_tag?: string;
+  name: string;
+  role: string;
+  era?: string | null;
+  portrait_asset_id?: string | null;
+  portrait_path?: string | null;
+  facts: DossierFact[];
+  stamp_text?: string | null;
+  verdict?: string | null;
+}
+
+export interface QuoteConfig {
+  quote_text: string;
+  attribution: string;
+  source_context?: string | null;
+  highlight_words?: string[];
+  portrait_asset_id?: string | null;
+  portrait_path?: string | null;
+  accent?: "red" | "blue" | "yellow";
+}
+
 export interface Scene {
   id: string;
   beat_id: string;
@@ -157,6 +221,10 @@ export interface Scene {
   milestones?: TimelineMilestone[];
   newspaper?: NewspaperConfig | null;
   stats?: StatItem[];
+  map_route?: MapRouteConfig | null;
+  dialogue?: DialogueLine[];
+  dossier?: DossierConfig | null;
+  quote?: QuoteConfig | null;
   camera: CameraConfig;
   elements: SceneElement[];
 }
@@ -218,6 +286,7 @@ export interface WordsFile {
 
 export type StickVideoProps = {
   includeBgmInRender?: boolean;
+  showSubtitles?: boolean;
   timeline?: TimelineFile;
   wordsData?: WordsFile;
 };

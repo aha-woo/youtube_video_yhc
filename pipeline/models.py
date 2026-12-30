@@ -3,7 +3,18 @@ from __future__ import annotations
 from typing import Literal, Optional
 from pydantic import BaseModel, Field
 
-Mood = Literal["curious", "intense", "sarcastic", "relief", "baroque", "epic"]
+Mood = Literal[
+    "curious",
+    "intense",
+    "sarcastic",
+    "relief",
+    "baroque",
+    "epic",
+    "mystery",
+    "somber",
+    "triumph",
+    "jazz_noir",
+]
 LayoutType = Literal[
     "single_center",
     "split_compare",
@@ -16,6 +27,10 @@ LayoutType = Literal[
     "timeline_strip",
     "newspaper_flash",
     "stat_counter",
+    "map_route",
+    "dialogue_bubbles",
+    "character_dossier",
+    "quote_card",
 ]
 TransitionType = Literal["none", "fade_paper", "wipe_left", "zoom_cut"]
 KenBurnsType = Literal["zoom_in", "zoom_out", "pan_left", "pan_right", "static"]
@@ -80,7 +95,10 @@ class BeatTiming(BaseModel):
     end_ms: int = Field(ge=0)
     speech_end_ms: int = Field(ge=0)
     word_boundary_source: Literal[
-        "edge_tts_word_boundary", "proportional_fallback", "chapter_card_silence"
+        "edge_tts_word_boundary",
+        "elevenlabs_char_alignment",
+        "proportional_fallback",
+        "chapter_card_silence",
     ]
 
 
@@ -138,6 +156,69 @@ class StatItem(BaseModel):
     asset_path: Optional[str] = None
 
 
+class MapRouteStop(BaseModel):
+    label: str
+    sublabel: Optional[str] = None
+    x: float = Field(ge=5.0, le=95.0)
+    y: float = Field(ge=8.0, le=92.0)
+    highlight: bool = False
+
+
+class MapRouteConfig(BaseModel):
+    region_label: Optional[str] = None
+    distance_label: Optional[str] = None
+    theme_tone: Literal["parchment", "blueprint"] = "parchment"
+    stops: list[MapRouteStop] = Field(default_factory=list)
+
+
+class DialogueLine(BaseModel):
+    speaker: Literal["left", "right"]
+    speaker_name: Optional[str] = None
+    text: str
+    tone: Literal["normal", "shout", "whisper", "sarcastic"] = "normal"
+    enter_ms: int = Field(default=0, ge=0)
+    sfx: Optional[str] = None
+    sfx_path: Optional[str] = None
+
+
+class StoryboardDialogueLine(BaseModel):
+    speaker: Literal["left", "right"]
+    speaker_name: Optional[str] = None
+    text: str
+    tone: Literal["normal", "shout", "whisper", "sarcastic"] = "normal"
+    cue_word: Optional[str] = None
+    offset_ms: Optional[int] = None
+    sfx: Optional[str] = None
+
+
+class DossierFact(BaseModel):
+    key: str
+    value: str
+    highlight: bool = False
+
+
+class DossierConfig(BaseModel):
+    header_tag: str = "HISTORICAL DOSSIER"
+    name: str
+    role: str
+    era: Optional[str] = None
+    portrait_asset_id: Optional[str] = None
+    portrait_path: Optional[str] = None
+    facts: list[DossierFact] = Field(default_factory=list)
+    stamp_text: Optional[str] = None
+    verdict: Optional[str] = None
+
+
+class QuoteConfig(BaseModel):
+    quote_text: str
+    attribution: str
+    source_context: Optional[str] = None
+    highlight_words: list[str] = Field(default_factory=list)
+    portrait_asset_id: Optional[str] = None
+    portrait_path: Optional[str] = None
+    accent: Literal["red", "blue", "yellow"] = "red"
+
+
 class ThumbnailConfig(BaseModel):
     badge: str
     title_line1: str
@@ -162,7 +243,10 @@ class SceneElement(BaseModel):
     style: Optional[TextStyle] = None
     label: Optional[str] = None
     scale: float = 1.0
+    y_offset: int = 0
     flip_x: bool = False
+    accessory: Optional[str] = None
+    accessory_path: Optional[str] = None
     enter_ms: int = Field(ge=0)
     animation: AnimationType = "pop_in"
     sfx: Optional[str] = None
@@ -190,6 +274,10 @@ class Scene(BaseModel):
     milestones: list[TimelineMilestone] = Field(default_factory=list)
     newspaper: Optional[NewspaperConfig] = None
     stats: list[StatItem] = Field(default_factory=list)
+    map_route: Optional[MapRouteConfig] = None
+    dialogue: list[DialogueLine] = Field(default_factory=list)
+    dossier: Optional[DossierConfig] = None
+    quote: Optional[QuoteConfig] = None
     camera: CameraConfig = Field(default_factory=CameraConfig)
     elements: list[SceneElement]
 
@@ -226,7 +314,7 @@ class TimelineFile(BaseModel):
 
 class VisualAssetEntry(BaseModel):
     id: str
-    category: Literal["character", "prop", "symbol", "background", "clip"]
+    category: Literal["character", "prop", "symbol", "accessory", "background", "clip"]
     desc: str
     tags: list[str]
     file: str
@@ -261,7 +349,9 @@ class StoryboardElement(BaseModel):
     style: Optional[TextStyle] = None
     label: Optional[str] = None
     scale: float = 1.0
+    y_offset: int = 0
     flip_x: bool = False
+    accessory: Optional[str] = None
     cue_word: Optional[str] = None
     offset_ms: int = 0
     animation: AnimationType = "pop_in"
@@ -294,6 +384,10 @@ class StoryboardScene(BaseModel):
     milestones: list[TimelineMilestone] = Field(default_factory=list)
     newspaper: Optional[NewspaperConfig] = None
     stats: list[StatItem] = Field(default_factory=list)
+    map_route: Optional[MapRouteConfig] = None
+    dialogue: list[StoryboardDialogueLine] = Field(default_factory=list)
+    dossier: Optional[DossierConfig] = None
+    quote: Optional[QuoteConfig] = None
     camera: StoryboardCamera = Field(default_factory=StoryboardCamera)
     elements: list[StoryboardElement] = Field(default_factory=list)
 

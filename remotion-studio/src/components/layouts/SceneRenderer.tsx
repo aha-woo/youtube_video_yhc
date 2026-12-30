@@ -16,7 +16,11 @@ import { CameraRig } from "../CameraRig";
 import { AnimatedAsset } from "../AnimatedAsset";
 import { KineticText } from "../KineticText";
 import {
+  CharacterDossierLayout,
+  DialogueBubblesLayout,
+  MapRouteLayout,
   NewspaperFlashLayout,
+  QuoteCardLayout,
   StatCounterLayout,
   TimelineStripLayout,
 } from "./HistoryLayouts";
@@ -45,7 +49,7 @@ const BulletBoard: React.FC<{
     >
       {sfxPath && (
         <Sequence from={startF} layout="none">
-          <Audio src={staticFile(sfxPath)} volume={0.35} />
+          <Audio src={staticFile(sfxPath)} volume={0.16} />
         </Sequence>
       )}
       <div
@@ -208,11 +212,13 @@ const renderAsset = (
     <AnimatedAsset
       key={el.id}
       assetPath={el.asset_path}
+      accessoryPath={el.accessory_path}
       enterMs={el.enter_ms}
       sceneStartMs={sceneStartMs}
       animation={el.animation}
       size={size}
       scale={el.scale ?? 1}
+      yOffset={el.y_offset ?? 0}
       flipX={el.flip_x ?? false}
       lineBoil={el.line_boil ?? true}
       stickerOutline={forceSticker ?? el.sticker_outline ?? false}
@@ -348,6 +354,28 @@ export const SceneRenderer: React.FC<{ scene: Scene; durationFrames: number }> =
     stage = <NewspaperFlashLayout newspaper={scene.newspaper} />;
   } else if (scene.layout === "stat_counter") {
     stage = <StatCounterLayout stats={scene.stats ?? []} />;
+  } else if (scene.layout === "map_route" && scene.map_route) {
+    stage = (
+      <MapRouteLayout
+        mapRoute={scene.map_route}
+        elements={els}
+        sceneStartMs={s}
+        isRichBg={isRichBg}
+      />
+    );
+  } else if (scene.layout === "dialogue_bubbles") {
+    stage = (
+      <DialogueBubblesLayout
+        dialogue={scene.dialogue ?? []}
+        elements={els}
+        sceneStartMs={s}
+        isRichBg={isRichBg}
+      />
+    );
+  } else if (scene.layout === "character_dossier" && scene.dossier) {
+    stage = <CharacterDossierLayout dossier={scene.dossier} />;
+  } else if (scene.layout === "quote_card" && scene.quote) {
+    stage = <QuoteCardLayout quote={scene.quote} />;
   } else if (scene.layout === "narrator_bg" || scene.layout === "clip_narrator") {
     const navLeft = findBySlot(els, "narrator_left");
     const navRight = findBySlot(els, "narrator_right");

@@ -7,8 +7,8 @@ Audio-First + Generic `storyboard.json` Compiler + 3-Layer Remotion Stage + Reus
 - `assets/svg/props/` — Reusable props and symbols (floating props omit ground shadow so sticker outlines stay clean).
 - `assets/backgrounds/` — Full-bleed 16:9 background illustrations and Wikimedia PD museum paintings.
 - `assets/clips/` — Short 3–5s dynamic B-roll MP4 clips played via Remotion `<OffthreadVideo>`.
-- `assets/sfx/` — Persistent SFX library (`.wav`, CC0 synthesized).
-- `assets/bgm/` — Persistent mood-tagged BGM loops (`curious`, `intense`, `sarcastic`, `relief`, `baroque`, `epic`).
+- `assets/sfx/` — Persistent SFX library (18 `.wav`, CC0 synthesized).
+- `assets/bgm/` — Persistent mood-tagged BGM loops (10 moods: `curious`, `intense`, `sarcastic`, `relief`, `baroque`, `epic`, `mystery`, `somber`, `triumph`, `jazz_noir`).
 - `assets/catalog/` — `assets_catalog.json` & `audio_catalog.json` (used for strict catalog validation).
 
 ## V2 Project Format (`projects/<video_id>/`)
@@ -16,10 +16,10 @@ Audio-First + Generic `storyboard.json` Compiler + 3-Layer Remotion Stage + Reus
 - `storyboard.json` — Content-agnostic visual blueprint using `cue_word` (no hardcoded episode Python code or manual millisecond math).
 - `voice.wav`, `words.json`, `timeline.json` — Auto-generated artifacts.
 
-## 11 Remotion Layouts
+## 15 Remotion Layouts
 - Immersive narrative: `narrator_bg`, `clip_narrator`, `chapter_card`
-- Historical data & editorial: `timeline_strip`, `newspaper_flash`, `stat_counter`
-- Whiteboard & comedy: `whiteboard_list`, `split_compare`, `single_center`, `two_talk`, `meme_cutaway`
+- Historical data & editorial: `timeline_strip`, `newspaper_flash`, `stat_counter`, `map_route`, `character_dossier`, `quote_card`
+- Whiteboard & comedy: `whiteboard_list`, `split_compare`, `single_center`, `two_talk`, `dialogue_bubbles`, `meme_cutaway`
 - Transitions: `none`, `fade_paper`, `wipe_left`, `zoom_cut` with optional transition SFX.
 
 ## Common Commands

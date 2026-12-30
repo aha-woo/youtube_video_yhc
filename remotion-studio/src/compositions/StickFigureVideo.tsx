@@ -11,6 +11,7 @@ import defaultWords from "../../public/words.json";
 
 export const StickFigureVideo: React.FC<StickVideoProps> = ({
   includeBgmInRender = true,
+  showSubtitles = true,
   timeline,
   wordsData,
 }) => {
@@ -51,8 +52,8 @@ export const StickFigureVideo: React.FC<StickVideoProps> = ({
         );
       })}
 
-      {/* Word-level synced subtitles */}
-      <WordSubtitles words={wd.words} />
+      {/* Word-level synced subtitles (disabled by default for YouTube widescreen uploads; exported to .srt) */}
+      {showSubtitles && <WordSubtitles words={wd.words} />}
     </PaperCanvas>
   );
 };

@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CHAR_DIR = ROOT / "assets" / "svg" / "characters"
 PROP_DIR = ROOT / "assets" / "svg" / "props"
+ACC_DIR = ROOT / "assets" / "svg" / "accessories"
 CATALOG_PATH = ROOT / "assets" / "catalog" / "assets_catalog.json"
 
 INK = "#1C1C1E"
@@ -652,7 +653,259 @@ CHARACTER_SVGS.extend([
             ])
         ),
     ),
+    (
+        "stick_runner",
+        "Energetic stick figure sprinting forward with red headband, pumping arms, and comic speed lines.",
+        ["character", "runner", "marathon", "sprint", "olympics"],
+        _svg(
+            "\n".join([
+                _shadow(256, 86),
+                # comic speed lines behind runner
+                f'  <path d="M74 172 L144 172 M56 226 L132 226 M86 286 L150 286" stroke="{BLUE}" stroke-width="8" />',
+                # sprinting legs (front knee lifted, back leg kicking)
+                '  <path d="M242 324 L190 388 L142 426" />',
+                '  <path d="M262 324 L318 378 L302 453" />',
+                '  <path d="M294 453 L328 453" />',
+                # leaning torso + marathon bib
+                '  <path d="M286 196 C272 240 258 282 250 326" />',
+                f'  <rect x="242" y="232" width="54" height="44" rx="6" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="7" transform="rotate(12 269 254)" />',
+                f'  <path d="M256 250 L282 256 M254 264 L276 269" stroke="{RED}" stroke-width="6" />',
+                # pumping arms
+                '  <path d="M278 220 L336 250 L368 214" />',
+                '  <path d="M274 222 L212 248 L184 214" />',
+                # head leaning forward
+                _head(300, 134, 54),
+                # red sweatband + fluttering tails
+                f'  <path d="M248 112 Q300 100 352 114 L348 128 Q300 116 250 126 Z" fill="{RED}" stroke="{INK}" stroke-width="6" />',
+                f'  <path d="M248 118 Q218 112 194 126 M248 124 Q220 132 198 144" stroke="{RED}" stroke-width="9" />',
+                # determined face
+                f'  <circle cx="294" cy="136" r="5.5" fill="{INK}" stroke="none" />',
+                f'  <circle cx="328" cy="136" r="5.5" fill="{INK}" stroke="none" />',
+                '  <path d="M282 122 L306 128 M316 128 L340 122" stroke-width="6.5" />',
+                '  <path d="M294 160 Q314 166 332 156" stroke-width="7.5" />',
+            ])
+        ),
+    ),
+    (
+        "stick_exhausted",
+        "Overheated exhausted stick figure hunched over knees, gasping with sweat drops and wavy heat lines.",
+        ["character", "exhausted", "tired", "heat", "marathon", "dehydrated"],
+        _svg(
+            "\n".join([
+                _shadow(256, 84),
+                # wavy heat lines above head
+                f'  <path d="M180 68 Q190 52 180 36 M256 58 Q266 42 256 26 M332 68 Q342 52 332 36" stroke="{RED}" stroke-width="7" />',
+                # trembling knees & grounded feet
+                '  <path d="M226 322 Q204 384 204 453" />',
+                '  <path d="M280 322 Q304 384 302 453" />',
+                '  <path d="M188 453 L218 453" />',
+                '  <path d="M290 453 L320 453" />',
+                # slumped curved torso
+                '  <path d="M254 322 C230 278 242 232 288 210" />',
+                # arms propped heavily on knees
+                '  <path d="M276 226 C248 266 224 316 212 368" />',
+                '  <path d="M284 226 C312 268 308 316 296 368" />',
+                # slumped head
+                _head(308, 162, 54),
+                # sweat drops
+                f'  <path d="M236 146 C224 162 234 176 244 162 Z" fill="{BLUE}" stroke="{BLUE}" stroke-width="4" />',
+                f'  <path d="M378 158 C368 172 378 184 386 172 Z" fill="{BLUE}" stroke="{BLUE}" stroke-width="4" />',
+                # dizzy X/spiral tired eyes + panting mouth with tongue
+                '  <path d="M282 150 L298 164 M298 150 L282 164" stroke-width="7" />',
+                '  <path d="M320 150 L336 164 M336 150 L320 164" stroke-width="7" />',
+                f'  <path d="M292 184 Q310 176 328 184 Q324 206 310 206 Q296 206 292 184 Z" fill="{RED}" stroke="{INK}" stroke-width="6.5" />',
+            ])
+        ),
+    ),
 ])
+
+PROP_SVGS.extend([
+    (
+        "prop_poison_bottle",
+        "prop",
+        "Vintage green glass apothecary bottle with skull-and-crossbones poison label and cork stopper (floating, no ground shadow).",
+        ["poison", "strychnine", "bottle", "toxic", "marathon", "history"],
+        _svg(
+            "\n".join([
+                # eerie green vapor wisps above cork
+                '  <path d="M230 92 Q216 68 234 48 M282 88 Q298 64 280 42" stroke="#5B9A59" stroke-width="8" />',
+                # cork stopper
+                f'  <path d="M226 112 L286 112 L278 156 L234 156 Z" fill="#C99A6B" stroke="{INK}" stroke-width="10" />',
+                # bottle neck + rim
+                f'  <rect x="218" y="150" width="76" height="24" rx="10" fill="#4F8A5B" stroke="{INK}" stroke-width="10" />',
+                f'  <rect x="228" y="174" width="56" height="36" fill="#4F8A5B" stroke="{INK}" stroke-width="10" />',
+                # rounded green glass apothecary body
+                f'  <path d="M168 242 C168 208 214 206 256 206 C298 206 344 208 344 242 L352 406 C352 434 330 448 256 448 C182 448 160 434 160 406 Z" fill="#4F8A5B" stroke="{INK}" stroke-width="11" />',
+                # glass highlight stripe
+                '  <path d="M188 258 L184 396" stroke="#A6D9A8" stroke-width="10" />',
+                # parchment warning label
+                f'  <rect x="188" y="256" width="136" height="136" rx="12" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="8" />',
+                # skull & crossbones doodle
+                f'  <circle cx="256" cy="306" r="28" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="8" />',
+                f'  <circle cx="245" cy="302" r="6" fill="{INK}" stroke="none" />',
+                f'  <circle cx="267" cy="302" r="6" fill="{INK}" stroke="none" />',
+                '  <path d="M244 334 L268 334" stroke-width="7" />',
+                f'  <path d="M214 352 L298 378 M298 352 L214 378" stroke="{RED}" stroke-width="10" />',
+            ])
+        ),
+    ),
+    (
+        "prop_vintage_car",
+        "prop",
+        "Charming 1904 brass-era red open-top touring motorcar with spoked wheels and exhaust puffs (floating, no ground shadow).",
+        ["car", "motorcar", "1904", "vintage", "cheat", "vehicle"],
+        _svg(
+            "\n".join([
+                # comic exhaust puffs behind tailpipe
+                f'  <circle cx="66" cy="350" r="18" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="7" />',
+                f'  <circle cx="96" cy="364" r="12" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="6" />',
+                # red touring body + hood
+                f'  <path d="M124 274 L214 274 L232 232 L386 244 L416 320 L118 320 Z" fill="{RED}" stroke="{INK}" stroke-width="11" />',
+                # high brass seat back + steering column
+                f'  <path d="M132 274 L124 192 C124 176 146 172 162 178 L184 274 Z" fill="#8C3327" stroke="{INK}" stroke-width="10" />',
+                f'  <path d="M244 274 L216 206 M200 206 L232 206" stroke="{INK}" stroke-width="9" />',
+                # windshield frame
+                f'  <path d="M254 242 L262 170" stroke="{BLUE}" stroke-width="10" />',
+                # brass radiator grill + headlamp
+                f'  <rect x="378" y="246" width="26" height="72" rx="6" fill="{YELLOW}" stroke="{INK}" stroke-width="8" />',
+                f'  <circle cx="418" cy="264" r="16" fill="{YELLOW}" stroke="{INK}" stroke-width="8" />',
+                # chassis rail
+                f'  <path d="M112 326 L422 326" stroke="{INK}" stroke-width="12" />',
+                # big vintage spoked wheels
+                f'  <circle cx="170" cy="348" r="54" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="12" />',
+                f'  <circle cx="170" cy="348" r="16" fill="{YELLOW}" stroke="{INK}" stroke-width="8" />',
+                '  <path d="M170 296 L170 400 M118 348 L222 348 M133 311 L207 385 M207 311 L133 385" stroke-width="6" />',
+                f'  <circle cx="358" cy="348" r="54" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="12" />',
+                f'  <circle cx="358" cy="348" r="16" fill="{YELLOW}" stroke="{INK}" stroke-width="8" />',
+                '  <path d="M358 296 L358 400 M306 348 L410 348 M321 311 L395 385 M395 311 L321 385" stroke-width="6" />',
+            ])
+        ),
+    ),
+    (
+        "prop_gold_medal",
+        "prop",
+        "Vintage 1904 Olympic gold medal on blue-and-red striped ribbon with comic sparkles (floating, no ground shadow).",
+        ["medal", "gold", "olympics", "winner", "prize", "award"],
+        _svg(
+            "\n".join([
+                # ribbon V-straps
+                f'  <path d="M164 78 L222 78 L256 206 L216 206 Z" fill="{BLUE}" stroke="{INK}" stroke-width="10" />',
+                f'  <path d="M348 78 L290 78 L256 206 L296 206 Z" fill="{RED}" stroke="{INK}" stroke-width="10" />',
+                # gold clasp bar
+                f'  <rect x="208" y="196" width="96" height="26" rx="8" fill="{YELLOW}" stroke="{INK}" stroke-width="9" />',
+                # medal medallion
+                f'  <circle cx="256" cy="322" r="102" fill="{YELLOW}" stroke="{INK}" stroke-width="11" />',
+                f'  <circle cx="256" cy="322" r="76" fill="#FBE18A" stroke="{INK}" stroke-width="7" />',
+                # bold star emblem in center
+                f'  <polygon points="256,266 271,304 312,306 280,331 291,370 256,347 221,370 232,331 200,306 241,304" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="7" />',
+                # sparkle ticks
+                f'  <path d="M118 278 L138 286 M112 322 L134 322 M394 278 L374 286 M400 322 L378 322 M256 442 L256 462" stroke="{YELLOW}" stroke-width="9" />',
+            ])
+        ),
+    ),
+    (
+        "prop_apple",
+        "prop",
+        "Half-bitten green orchard apple with comic sour stink lines for the 1904 marathon snack break (floating, no ground shadow).",
+        ["apple", "fruit", "orchard", "food", "snack", "marathon"],
+        _svg(
+            "\n".join([
+                # comic sour / stink squiggle lines
+                '  <path d="M174 114 Q162 90 176 68 M332 108 Q346 86 332 64" stroke="#6B9E45" stroke-width="8" />',
+                # stem & leaf
+                f'  <path d="M256 174 C256 138 272 118 288 106" stroke="#6B4423" stroke-width="11" />',
+                f'  <path d="M266 144 C296 112 340 116 346 148 C316 164 284 162 266 144 Z" fill="#6AA84F" stroke="{INK}" stroke-width="9" />',
+                # green apple body with big bite taken out of right side
+                f'  <path d="M256 184 C202 152 132 192 132 284 C132 372 184 434 236 426 C248 424 256 418 256 418 C256 418 264 424 276 426 C318 434 358 394 370 338 C342 332 324 308 326 284 C328 260 344 240 368 232 C354 186 300 156 256 184 Z" fill="#93C45B" stroke="{INK}" stroke-width="11" />',
+                # exposed cream bite flesh + seed
+                f'  <path d="M366 234 C338 242 324 262 324 286 C324 310 340 330 368 338" fill="{PAPER_WHITE}" stroke="{INK}" stroke-width="9" />',
+                # gloss highlight on left cheek
+                '  <path d="M174 234 C162 262 162 294 174 320" stroke="#D9F0B8" stroke-width="10" />',
+            ])
+        ),
+    ),
+])
+
+
+# ---------------------------------------------------------------------------
+# Overlay Accessories / Hats (aligned to standard stick head cx=256, cy=132)
+# ---------------------------------------------------------------------------
+
+ACCESSORY_SVGS: list[tuple[str, str, list[str], str]] = [
+    (
+        "acc_straw_hat",
+        "Vintage 1900s Edwardian straw boater hat with red ribbon (overlays onto any stick figure).",
+        ["accessory", "hat", "straw", "1904", "vintage", "summer"],
+        _svg(
+            "\n".join([
+                f'  <ellipse cx="256" cy="84" rx="88" ry="16" fill="{YELLOW}" stroke="{INK}" stroke-width="9" />',
+                f'  <path d="M204 82 L208 42 C226 34 286 34 304 42 L308 82 Z" fill="#F8E19C" stroke="{INK}" stroke-width="9" />',
+                f'  <path d="M206 68 Q256 76 306 68 L307 82 Q256 90 205 82 Z" fill="{RED}" stroke="{INK}" stroke-width="6" />',
+            ])
+        ),
+    ),
+    (
+        "acc_top_hat",
+        "Classic Victorian black silk top hat with golden hatband (overlays onto any stick figure).",
+        ["accessory", "hat", "tophat", "victorian", "1800s", "rich"],
+        _svg(
+            "\n".join([
+                f'  <ellipse cx="256" cy="84" rx="84" ry="15" fill="#2A2B30" stroke="{INK}" stroke-width="9" />',
+                f'  <path d="M210 82 L202 22 C224 14 288 14 310 22 L302 82 Z" fill="#2A2B30" stroke="{INK}" stroke-width="9" />',
+                f'  <path d="M208 66 Q256 74 304 66 L302 80 Q256 88 210 80 Z" fill="{YELLOW}" stroke="{INK}" stroke-width="6" />',
+            ])
+        ),
+    ),
+    (
+        "acc_crown",
+        "Golden royal crown with crimson points and jewels (overlays onto any stick figure).",
+        ["accessory", "crown", "king", "queen", "royal", "monarch"],
+        _svg(
+            "\n".join([
+                f'  <path d="M202 86 L194 34 L230 60 L256 22 L282 60 L318 34 L310 86 Z" fill="{YELLOW}" stroke="{INK}" stroke-width="9" />',
+                f'  <circle cx="256" cy="64" r="8" fill="{RED}" stroke="{INK}" stroke-width="5" />',
+                f'  <circle cx="224" cy="70" r="6" fill="{BLUE}" stroke="{INK}" stroke-width="4" />',
+                f'  <circle cx="288" cy="70" r="6" fill="{BLUE}" stroke="{INK}" stroke-width="4" />',
+            ])
+        ),
+    ),
+    (
+        "acc_detective_hat",
+        "Vintage noir fedora / detective hat with dark ribbon (overlays onto any stick figure).",
+        ["accessory", "hat", "fedora", "detective", "noir", "mystery"],
+        _svg(
+            "\n".join([
+                f'  <path d="M170 86 Q256 64 342 86 Q256 98 170 86 Z" fill="#6D5C4D" stroke="{INK}" stroke-width="9" />',
+                f'  <path d="M202 80 C206 42 232 34 256 44 C280 34 306 42 310 80 Z" fill="#7D6B5B" stroke="{INK}" stroke-width="9" />',
+                f'  <path d="M204 68 Q256 76 308 68 L309 80 Q256 88 203 80 Z" fill="#2A2B30" stroke="{INK}" stroke-width="5" />',
+            ])
+        ),
+    ),
+    (
+        "acc_beret",
+        "Jaunty tilted French/Cuban artist & postman beret (overlays onto any stick figure).",
+        ["accessory", "hat", "beret", "france", "cuba", "europe"],
+        _svg(
+            "\n".join([
+                f'  <path d="M196 86 C188 46 238 30 296 42 C328 50 326 80 302 86 Q248 76 196 86 Z" fill="{BLUE}" stroke="{INK}" stroke-width="9" />',
+                f'  <path d="M254 38 L262 24" stroke="{INK}" stroke-width="8" />',
+            ])
+        ),
+    ),
+    (
+        "acc_sunglasses",
+        "Cool dark vintage sunglasses positioned over stick-figure eyes.",
+        ["accessory", "glasses", "sunglasses", "cool", "comedy"],
+        _svg(
+            "\n".join([
+                f'  <rect x="210" y="114" width="40" height="24" rx="7" fill="#1C1C1E" stroke="{INK}" stroke-width="6" />',
+                f'  <rect x="262" y="114" width="40" height="24" rx="7" fill="#1C1C1E" stroke="{INK}" stroke-width="6" />',
+                f'  <path d="M250 124 L262 124 M200 122 L210 122 M302 122 L312 122" stroke="{INK}" stroke-width="6" />',
+                '  <path d="M218 122 L228 130 M270 122 L280 130" stroke="#FFFDF8" stroke-width="4" />',
+            ])
+        ),
+    ),
+]
 
 
 def main() -> None:
@@ -662,6 +915,7 @@ def main() -> None:
 
     CHAR_DIR.mkdir(parents=True, exist_ok=True)
     PROP_DIR.mkdir(parents=True, exist_ok=True)
+    ACC_DIR.mkdir(parents=True, exist_ok=True)
     CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     existing: dict[str, dict] = {}
@@ -717,9 +971,31 @@ def main() -> None:
         else:
             existing[asset_id]["file"] = rel_path
 
+    for asset_id, desc, tags, svg_text in ACCESSORY_SVGS:
+        svg_path = ACC_DIR / f"{asset_id}.svg"
+        rel_path = svg_path.relative_to(ROOT).as_posix()
+        if svg_path.exists() and not args.force:
+            skipped += 1
+        else:
+            svg_path.write_text(svg_text, encoding="utf-8")
+            generated += 1
+        if asset_id not in existing or args.force:
+            existing[asset_id] = {
+                "id": asset_id,
+                "category": "accessory",
+                "desc": desc,
+                "tags": tags,
+                "file": rel_path,
+                "view_box": "0 0 512 512",
+                "baseline_y": None,
+                "source": "library_builtin",
+            }
+        else:
+            existing[asset_id]["file"] = rel_path
+
     assets_list = sorted(existing.values(), key=lambda x: (x["category"], x["id"]))
     CATALOG_PATH.write_text(
-        json.dumps({"version": 1, "assets": assets_list}, indent=2, ensure_ascii=False),
+        json.dumps({"version": 2, "assets": assets_list}, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
     print(f"SVG library ready: generated={generated}, skipped={skipped}, total_catalog={len(assets_list)}")

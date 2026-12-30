@@ -4,6 +4,7 @@ remotion-studio/public/
 pipeline/__pycache__/
 .venv/
 .env
+projects/*/.tts_cache/
 outputs/*/raw_video.mp4
 outputs/*/render_props.json
 .DS_Store

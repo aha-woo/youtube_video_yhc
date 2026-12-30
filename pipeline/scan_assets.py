@@ -56,6 +56,9 @@ def scan_visual_assets() -> int:
             if "characters" in svg_path.parts:
                 category = "character"
                 baseline = 455
+            elif "accessories" in svg_path.parts or asset_id.startswith("acc_"):
+                category = "accessory"
+                baseline = None
             elif asset_id.startswith("symbol_"):
                 category = "symbol"
                 baseline = None

@@ -14,11 +14,13 @@ import { THEME, msToFrame } from "../theme";
 
 interface AnimatedAssetProps {
   assetPath: string;
+  accessoryPath?: string | null;
   enterMs: number;
   sceneStartMs: number;
   animation: AnimationType;
   size: number;
   scale?: number;
+  yOffset?: number;
   flipX?: boolean;
   lineBoil?: boolean;
   stickerOutline?: boolean;
@@ -40,11 +42,13 @@ const STICKER_FILTER = [
 
 export const AnimatedAsset: React.FC<AnimatedAssetProps> = ({
   assetPath,
+  accessoryPath,
   enterMs,
   sceneStartMs,
   animation,
   size,
   scale = 1,
+  yOffset = 0,
   flipX = false,
   lineBoil = true,
   stickerOutline = false,
@@ -113,14 +117,14 @@ export const AnimatedAsset: React.FC<AnimatedAssetProps> = ({
         alignItems: "center",
         justifyContent: "flex-end",
         opacity,
-        transform: `translate3d(${tx}px, ${ty + bobY}px, 0) rotate(${rot + bobRot}deg) scale(${finalScale})`,
+        transform: `translate3d(${tx}px, ${ty + bobY + yOffset}px, 0) rotate(${rot + bobRot}deg) scale(${finalScale})`,
         transformOrigin: "50% 85%",
         willChange: "transform, opacity",
       }}
     >
       {sfxPath && (
         <Sequence from={enterFrame} layout="none">
-          <Audio src={staticFile(sfxPath)} volume={0.42} />
+          <Audio src={staticFile(sfxPath)} volume={0.18} />
         </Sequence>
       )}
       {/* Outer wrapper applies crisp white sticker contour AFTER Line Boil */}
@@ -134,6 +138,7 @@ export const AnimatedAsset: React.FC<AnimatedAssetProps> = ({
       >
         <div
           style={{
+            position: "relative",
             width: "100%",
             height: "100%",
             display: "flex",
@@ -151,6 +156,20 @@ export const AnimatedAsset: React.FC<AnimatedAssetProps> = ({
               transform: flipX ? "scaleX(-1)" : undefined,
             }}
           />
+          {accessoryPath && (
+            <Img
+              src={staticFile(accessoryPath)}
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                transform: flipX ? "scaleX(-1)" : undefined,
+                pointerEvents: "none",
+              }}
+            />
+          )}
         </div>
       </div>
       {label && (

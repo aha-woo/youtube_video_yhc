@@ -2,6 +2,107 @@
   "version": 2,
   "assets": [
     {
+      "id": "acc_beret",
+      "category": "accessory",
+      "desc": "Jaunty tilted French/Cuban artist & postman beret (overlays onto any stick figure).",
+      "tags": [
+        "accessory",
+        "hat",
+        "beret",
+        "france",
+        "cuba",
+        "europe"
+      ],
+      "file": "assets/svg/accessories/acc_beret.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "acc_crown",
+      "category": "accessory",
+      "desc": "Golden royal crown with crimson points and jewels (overlays onto any stick figure).",
+      "tags": [
+        "accessory",
+        "crown",
+        "king",
+        "queen",
+        "royal",
+        "monarch"
+      ],
+      "file": "assets/svg/accessories/acc_crown.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "acc_detective_hat",
+      "category": "accessory",
+      "desc": "Vintage noir fedora / detective hat with dark ribbon (overlays onto any stick figure).",
+      "tags": [
+        "accessory",
+        "hat",
+        "fedora",
+        "detective",
+        "noir",
+        "mystery"
+      ],
+      "file": "assets/svg/accessories/acc_detective_hat.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "acc_straw_hat",
+      "category": "accessory",
+      "desc": "Vintage 1900s Edwardian straw boater hat with red ribbon (overlays onto any stick figure).",
+      "tags": [
+        "accessory",
+        "hat",
+        "straw",
+        "1904",
+        "vintage",
+        "summer"
+      ],
+      "file": "assets/svg/accessories/acc_straw_hat.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "acc_sunglasses",
+      "category": "accessory",
+      "desc": "Cool dark vintage sunglasses positioned over stick-figure eyes.",
+      "tags": [
+        "accessory",
+        "glasses",
+        "sunglasses",
+        "cool",
+        "comedy"
+      ],
+      "file": "assets/svg/accessories/acc_sunglasses.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "acc_top_hat",
+      "category": "accessory",
+      "desc": "Classic Victorian black silk top hat with golden hatband (overlays onto any stick figure).",
+      "tags": [
+        "accessory",
+        "hat",
+        "tophat",
+        "victorian",
+        "1800s",
+        "rich"
+      ],
+      "file": "assets/svg/accessories/acc_top_hat.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
       "id": "bg_1807_tilsit_camp",
       "category": "background",
       "desc": "Nicolas Gosse (1807) - Napoleon receives the Queen of Prussia at Tilsit (Public Domain, Wikimedia Commons).",
@@ -18,6 +119,106 @@
       "baseline_y": null,
       "duration_ms": null,
       "source": "wikimedia-pd: File:Nicolas Gosse - Napoleon receives the Queen of Prussia at Tilsit, July 6, 1807.jpg (https://upload.wikimedia.org/wikipedia/commons/c/c2/Nicolas_Gosse_-_Napoleon_receives_the_Queen_of_Prussia_at_Tilsit%2C_July_6%2C_1807.jpg)"
+    },
+    {
+      "id": "bg_1904_apple_orchard",
+      "category": "background",
+      "desc": "bg 1904 apple orchard",
+      "tags": [
+        "1904",
+        "apple",
+        "orchard"
+      ],
+      "file": "assets/backgrounds/bg_1904_apple_orchard.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "generated_or_added"
+    },
+    {
+      "id": "bg_1904_dusty_dirt_road",
+      "category": "background",
+      "desc": "bg 1904 dusty dirt road",
+      "tags": [
+        "1904",
+        "dusty",
+        "dirt",
+        "road"
+      ],
+      "file": "assets/backgrounds/bg_1904_dusty_dirt_road.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "generated_or_added"
+    },
+    {
+      "id": "bg_1904_early_motorcar",
+      "category": "background",
+      "desc": "bg 1904 early motorcar",
+      "tags": [
+        "1904",
+        "early",
+        "motorcar"
+      ],
+      "file": "assets/backgrounds/bg_1904_early_motorcar.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "generated_or_added"
+    },
+    {
+      "id": "bg_1904_finish_celebration",
+      "category": "background",
+      "desc": "Public domain historical image: File:Marathon Hicks1904.jpg",
+      "tags": [
+        "1904",
+        "olympics",
+        "marathon",
+        "thomas_hicks",
+        "finish",
+        "crowd"
+      ],
+      "file": "assets/backgrounds/bg_1904_finish_celebration.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia-pd: File:Marathon Hicks1904.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Marathon_Hicks1904.jpg/1920px-Marathon_Hicks1904.jpg)"
+    },
+    {
+      "id": "bg_1904_st_louis_stadium",
+      "category": "background",
+      "desc": "Public domain 1904 archival photo: File:Saint Louis 1904-The Olympic stadium (cropped).jpg",
+      "tags": [
+        "1904",
+        "olympics",
+        "st_louis",
+        "stadium",
+        "francis_field",
+        "marathon"
+      ],
+      "file": "assets/backgrounds/bg_1904_st_louis_stadium.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia-pd: File:Saint Louis 1904-The Olympic stadium (cropped).jpg"
+    },
+    {
+      "id": "bg_1904_wild_dog_chase",
+      "category": "background",
+      "desc": "Public domain historical image: File:Bruni Liljefors - Fox and scent hounds 1928.jpg",
+      "tags": [
+        "dogs",
+        "chase",
+        "countryside",
+        "field",
+        "painting",
+        "1904"
+      ],
+      "file": "assets/backgrounds/bg_1904_wild_dog_chase.png",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": null,
+      "source": "wikimedia-pd: File:Bruni Liljefors - Fox and scent hounds 1928.jpg (https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Bruni_Liljefors_-_Fox_and_scent_hounds_1928.jpg/1920px-Bruni_Liljefors_-_Fox_and_scent_hounds_1928.jpg)"
     },
     {
       "id": "bg_bunny_stampede",
@@ -89,6 +290,23 @@
       "source": "library_builtin"
     },
     {
+      "id": "stick_exhausted",
+      "category": "character",
+      "desc": "Overheated exhausted stick figure hunched over knees, gasping with sweat drops and wavy heat lines.",
+      "tags": [
+        "character",
+        "exhausted",
+        "tired",
+        "heat",
+        "marathon",
+        "dehydrated"
+      ],
+      "file": "assets/svg/characters/stick_exhausted.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
       "id": "stick_laugh",
       "category": "character",
       "desc": "Stick figure laughing heartily with closed crescent eyes and joyful tears.",
@@ -147,6 +365,22 @@
         "present"
       ],
       "file": "assets/svg/characters/stick_point.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": 455,
+      "source": "library_builtin"
+    },
+    {
+      "id": "stick_runner",
+      "category": "character",
+      "desc": "Energetic stick figure sprinting forward with red headband, pumping arms, and comic speed lines.",
+      "tags": [
+        "character",
+        "runner",
+        "marathon",
+        "sprint",
+        "olympics"
+      ],
+      "file": "assets/svg/characters/stick_runner.svg",
       "view_box": "0 0 512 512",
       "baseline_y": 455,
       "source": "library_builtin"
@@ -229,6 +463,21 @@
       "source": "library_builtin"
     },
     {
+      "id": "clip_1904_dust_storm",
+      "category": "clip",
+      "desc": "clip 1904 dust storm",
+      "tags": [
+        "1904",
+        "dust",
+        "storm"
+      ],
+      "file": "assets/clips/clip_1904_dust_storm.mp4",
+      "view_box": null,
+      "baseline_y": null,
+      "duration_ms": 4500,
+      "source": "generated_or_added"
+    },
+    {
       "id": "clip_bunny_charge",
       "category": "clip",
       "desc": "clip bunny charge",
@@ -241,6 +490,23 @@
       "baseline_y": null,
       "duration_ms": 4500,
       "source": "generated_or_added"
+    },
+    {
+      "id": "prop_apple",
+      "category": "prop",
+      "desc": "Half-bitten green orchard apple with comic sour stink lines for the 1904 marathon snack break (floating, no ground shadow).",
+      "tags": [
+        "apple",
+        "fruit",
+        "orchard",
+        "food",
+        "snack",
+        "marathon"
+      ],
+      "file": "assets/svg/props/prop_apple.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
     },
     {
       "id": "prop_bicorne",
@@ -308,6 +574,23 @@
       "source": "library_builtin"
     },
     {
+      "id": "prop_gold_medal",
+      "category": "prop",
+      "desc": "Vintage 1904 Olympic gold medal on blue-and-red striped ribbon with comic sparkles (floating, no ground shadow).",
+      "tags": [
+        "medal",
+        "gold",
+        "olympics",
+        "winner",
+        "prize",
+        "award"
+      ],
+      "file": "assets/svg/props/prop_gold_medal.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
       "id": "prop_machinegun",
       "category": "prop",
       "desc": "Stylized cartoon 1930s Lewis-style tripod machine gun doodle with comic muzzle puffs.",
@@ -334,6 +617,40 @@
         "western"
       ],
       "file": "assets/svg/props/prop_map_au.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_poison_bottle",
+      "category": "prop",
+      "desc": "Vintage green glass apothecary bottle with skull-and-crossbones poison label and cork stopper (floating, no ground shadow).",
+      "tags": [
+        "poison",
+        "strychnine",
+        "bottle",
+        "toxic",
+        "marathon",
+        "history"
+      ],
+      "file": "assets/svg/props/prop_poison_bottle.svg",
+      "view_box": "0 0 512 512",
+      "baseline_y": null,
+      "source": "library_builtin"
+    },
+    {
+      "id": "prop_vintage_car",
+      "category": "prop",
+      "desc": "Charming 1904 brass-era red open-top touring motorcar with spoked wheels and exhaust puffs (floating, no ground shadow).",
+      "tags": [
+        "car",
+        "motorcar",
+        "1904",
+        "vintage",
+        "cheat",
+        "vehicle"
+      ],
+      "file": "assets/svg/props/prop_vintage_car.svg",
       "view_box": "0 0 512 512",
       "baseline_y": null,
       "source": "library_builtin"
